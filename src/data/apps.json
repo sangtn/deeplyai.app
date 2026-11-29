@@ -1361,5 +1361,31 @@
       "visionOS": "26.0",
       "watchOS": "26.0"
     }
+  },
+  {
+    "id": 6839851483,
+    "storeName": "Game Maps IRL - ROAMO",
+    "genre": "Navigation",
+    "rating": 0,
+    "ratingCount": 0,
+    "version": "1.0",
+    "updated": "2026-11-29",
+    "minimumOs": "17.0",
+    "price": 0,
+    "url": "https://apps.apple.com/app/id6839851483?itscg=30200&itsct=apps_box_badge&mttnsubad=6839851483",
+    "icon": "/assets/apps/icons/6839851483.webp",
+    "iconLarge": "/assets/apps/icons/6839851483@512.webp",
+    "screenshots": [
+      "/assets/apps/shots/6839851483-1.webp",
+      "/assets/apps/shots/6839851483-2.webp",
+      "/assets/apps/shots/6839851483-3.webp",
+      "/assets/apps/shots/6839851483-4.webp",
+      "/assets/apps/shots/6839851483-5.webp"
+    ],
+    "compatibility": {
+      "macOS": "14.0",
+      "visionOS": "1.0",
+      "watchOS": "10.0"
+    }
   }
 ]
