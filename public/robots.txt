@@ -3,3 +3,4 @@ Allow: /
 
 Sitemap: https://deeplyai.app/sitemap.xml
 Sitemap: https://deeplyai.app/roamo/sitemap.xml
+Sitemap: https://deeplyai.app/girlmaps/sitemap.xml

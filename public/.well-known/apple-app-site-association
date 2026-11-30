@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["5GN38Q7RX6.com.deeplyai.GirlMaps"],
+        "components": [
+          { "/": "/girlmaps/s/*", "comment": "GirlMaps pack share links (the pack is in the # fragment)" },
+          { "/": "/girlmaps/s", "comment": "GirlMaps pack share link without the trailing slash" }
+        ]
+      }
+    ]
+  }
+}
