@@ -42,8 +42,9 @@
       <li><strong>No account:</strong> GirlMaps never asks for your name, email or phone number.</li>
       <li><strong>No analytics, no advertising and no tracking SDKs</strong> are included in the app.</li>
       <li>We do not operate servers that receive your data, and we never sell or share personal data.</li>
-      <li>Search words and route points go to <strong>Geoapify</strong> only to answer a search or route. Map tiles come from <strong>OpenFreeMap</strong>. Place photos come from <strong>Wikimedia</strong>.</li>
-      <li>Everything else, including your saved places, your packs, your trips, your voice recordings and your settings, stays on your device.</li>
+      <li>Search words and route points go to <strong>Geoapify</strong> only to answer a search or route. Map tiles come from <strong>OpenFreeMap</strong>. Place photos come from <strong>Wikimedia</strong>. The weather widget asks <strong>Apple Weather</strong> about where you are.</li>
+      <li>If iCloud sync is on, your packs, saved places and widget designs are kept in <strong>your own private iCloud</strong>, which only you can read. We cannot see it.</li>
+      <li>Everything else, including your recent searches, your trips, your voice recordings and your settings, stays on your device.</li>
       <li>A pack you share travels inside the link itself. <strong>Nothing is uploaded.</strong></li>
     </ul></div>
 
@@ -72,8 +73,10 @@
     </ul>
     <p>No device ID, account or other identifier of yours is added; the service key identifies the app, not you. Geoapify processes these requests under its own privacy policy: <a href="https://www.geoapify.com/privacy-policy/" rel="noopener">geoapify.com/privacy-policy</a>.</p>
 
-    <h2 id="tiles">5. Map tiles and fonts</h2>
+    <h2 id="tiles">5. Map tiles, fonts, weather and app settings</h2>
     <p>The map images (vector tiles) are downloaded from OpenFreeMap, built from OpenMapTiles and OpenStreetMap data. GirlMaps' own label fonts are inside the app; only fonts for other scripts (for example Cyrillic, Arabic or Chinese) are downloaded from OpenFreeMap. Like any server on the internet, it receives standard connection information such as your IP address and which tiles are requested, which can reveal the general area you are looking at. GirlMaps adds no identifier to these requests. See <a href="https://openfreemap.org/" rel="noopener">openfreemap.org</a>.</p>
+    <p><strong>Weather.</strong> The weather widget shows the current weather from Apple Weather (WeatherKit). When you open GirlMaps, at most every 30 minutes, the app asks Apple Weather for the weather at your location, or at the centre of the map if location is off. Apple receives that position to answer and processes it under <a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple's privacy policy</a>; GirlMaps adds no identifier of yours. Weather data sources: <a href="https://developer.apple.com/weatherkit/data-source-attribution/" rel="noopener">Apple Weather attribution</a>.</p>
+    <p><strong>App settings.</strong> At launch, GirlMaps downloads a small public settings file from deeplyai.app (for example, how many free minutes the free plan includes). The request contains nothing about you, and we keep no logs that identify you.</p>
 
     <h2 id="photos-places">6. Place photos</h2>
     <p>When you open a place's card, GirlMaps may show freely licensed photos of that place from Wikimedia Commons. To find them, the app asks Wikidata, Wikipedia and Wikimedia Commons about that one place: its Wikidata ID when the map service provides one, otherwise its name and coordinates (to look for a Wikipedia article within 150 m). Like any website, these services receive standard connection information such as your IP address. GirlMaps adds no identifier of yours, and nothing is sent unless you open a place. Each photo shows its author and licence and links to its Commons page. See the <a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy" rel="noopener">Wikimedia Foundation privacy policy</a>.</p>
@@ -89,9 +92,10 @@
     <p>When you share a pack as a link, the pack is compressed into the part of the link after the “#” sign. Browsers never send that part to a web server, so the pack is not uploaded to us or anyone else. A shared pack contains only the pack's colours and settings, its name and, if you chose to show one, your nickname and the nicknames of the people whose pack you remixed. It never contains your location, saved places, device or account information.</p>
     <p>If a friend opens your link without GirlMaps, our web page at deeplyai.app/girlmaps/s/ reads the pack in her browser and shows it on a demo map. That page has no analytics and sends no request that contains the pack; it loads the map engine from cdnjs, the map fonts from deeplyai.app and the map tiles from OpenFreeMap. QR codes, cards and .girlmaps files go only to the people and apps you send them to.</p>
 
-    <h2 id="device">9. Data stored on your device</h2>
+    <h2 id="device">9. Data stored on your device and in your iCloud</h2>
     <p>GirlMaps saves a few things locally so the app works the way you left it: your Home, Work and favourite places, the places you recently opened, the packs you made or added, the pack you are using, your daily guidance minutes, your recorded trips, your car-sound recordings and your settings (such as voice, units and language). This data stays on your iPhone and is removed when you delete the app. It may be included in your own device backups according to your iOS settings; we cannot access it.</p>
     <p>To show your trip in the Live Activity, the Dynamic Island, widgets and CarPlay, GirlMaps shares the next turn, the arrival time, your pack's colours and your saved Home between the app and its own extensions on your iPhone. None of this goes through our servers.</p>
+    <p><strong>iCloud sync.</strong> If you are signed in to iCloud and leave Me › Sync with iCloud on, GirlMaps keeps a copy of your packs (including the photo squares used in them), your Home, Work and favourite places and your widget designs in your own <em>private</em> iCloud database, so they appear on your other iPhone and iPad. This data is stored by Apple in your iCloud account; only you can read it, and DeeplyAi has no access to it. Recent searches, trips, car-sound recordings and your daily guidance minutes never sync. Turning the switch off stops syncing; you can delete the iCloud copy in iOS Settings › [your name] › iCloud › Manage Storage.</p>
 
     <h2 id="purchases">10. Purchases</h2>
     <p>GirlMaps Pro subscriptions and the lifetime purchase are processed entirely by Apple through the App Store. We never receive your name, payment details or Apple ID. The app only checks with Apple, on your device, whether Pro is active.</p>
