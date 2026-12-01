@@ -1,7 +1,8 @@
 // GirlMaps pack share page (PRD F5 "Receiving without the app").
 // The pack is in location.hash: compact JSON → deflate (Apple's NSData .zlib = raw DEFLATE) → base64url.
 // Everything happens in this browser. No analytics, and no request ever contains the pack:
-// the only network requests are the map engine (cdnjs), OpenFreeMap tiles/fonts and, if needed, pako (cdnjs).
+// the only network requests are the map engine (cdnjs), OpenFreeMap tiles/fonts, GirlMaps' own map fonts on this site
+// (/girlmaps/fonts/, SIL OFL, the same glyphs as the app) and, if needed, pako (cdnjs).
 (function () {
   'use strict';
 
@@ -14,6 +15,13 @@
   var TILES = 'https://tiles.openfreemap.org/planet';
   var GLYPHS = 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf';
   var SRC = 'openmaptiles';
+  // GirlMaps' own map fonts, as in the app (MapFont.glyphStack): bundled ranges come from this site,
+  // other scripts fall back to OpenFreeMap's Noto Sans of the same weight.
+  var FONT_NAMES = { nunito: 'Nunito', quicksand: 'Quicksand', fredoka: 'Fredoka', baloo2: 'Baloo 2', varelaRound: 'Varela Round',
+                     comfortaa: 'Comfortaa', poppins: 'Poppins', fraunces: 'Fraunces', playfair: 'Playfair', pacifico: 'Pacifico', caveat: 'Caveat' };
+  var ONE_WEIGHT = { varelaRound: true, pacifico: true };
+  var OWN_RANGES = { '0-255': true, '256-511': true, '512-767': true, '7680-7935': true, '8192-8447': true };
+  var OWN_FONTS = '/girlmaps/fonts/';
   var VIBES = { animals: '🐾 Animals', flowers: '🌸 Flowers', sweet: '🧁 Sweet', dreamy: '✨ Dreamy', bold: '💋 Bold', calm: '🕊️ Calm' };
 
   // A short demo trip through Paris along real streets (OpenMapTiles geometry):
@@ -188,7 +196,23 @@
   }
 
   function glyphStack(font, bold) {
-    return ['fraunces', 'playfair', 'caveat', 'pacifico'].indexOf(font) >= 0 ? ['Noto Sans Italic'] : [bold ? 'Noto Sans Bold' : 'Noto Sans Regular'];
+    var name = FONT_NAMES[font];
+    if (!name) return [bold ? 'Noto Sans Bold' : 'Noto Sans Regular'];
+    return ['GM ' + name + (ONE_WEIGHT[font] || !bold ? ' Regular' : ' Bold')];
+  }
+
+  // Glyph requests for "GM …" stacks: this site's files for the bundled ranges, Noto Sans for the rest.
+  function glyphRequest(url, type) {
+    if (type !== 'Glyphs') return undefined;
+    var m = /\/fonts\/(GM(?:%20| )[^/]+)\/(\d+-\d+)\.pbf/.exec(url);
+    if (!m) return undefined;
+    var stack = decodeURIComponent(m[1]);
+    if (OWN_RANGES[m[2]]) {
+      var slug = stack.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      return { url: location.origin + OWN_FONTS + slug + '/' + m[2] + '.pbf' };
+    }
+    var noto = /Bold$/.test(stack) ? 'Noto Sans Bold' : 'Noto Sans Regular';
+    return { url: 'https://tiles.openfreemap.org/fonts/' + encodeURIComponent(noto) + '/' + m[2] + '.pbf' };
   }
 
   function textField(field, s) {
@@ -368,7 +392,7 @@
       state.map = new maplibregl.Map({
         container: el, style: style(pack, state.night), bounds: [[2.3395, 48.8525], [2.3700, 48.8620]], fitBoundsOptions: { padding: 40 },
         pitch: pack.buildings3D ? 40 : 0, bearing: -14,
-        attributionControl: { compact: true }, cooperativeGestures: true, maxZoom: 18.5, minZoom: 3, fadeDuration: reduced ? 0 : 300
+        attributionControl: { compact: true }, cooperativeGestures: true, transformRequest: glyphRequest, maxZoom: 18.5, minZoom: 3, fadeDuration: reduced ? 0 : 300
       });
       state.map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'bottom-right');
     } catch (e) {
