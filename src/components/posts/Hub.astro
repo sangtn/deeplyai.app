@@ -1,0 +1,64 @@
+---
+// /guides/ and /blog/: every live post of one kind, grouped by app (each group has an #<app> anchor).
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PostCard from './PostCard.astro';
+import { SECTION, livePosts, postUrl, type Kind } from '../../lib/posts';
+import { byId } from '../../data/catalog';
+
+interface Props { kind: Kind }
+const { kind } = Astro.props;
+const section = SECTION[kind];
+const other = SECTION[kind === 'guide' ? 'blog' : 'guide'];
+const posts = (await livePosts()).filter((p) => p.data.kind === kind);
+const apps = await getCollection('apps');
+const groups = new Map<string, typeof posts>();
+for (const p of posts) {
+  const key = p.data.app ?? '';
+  groups.set(key, [...(groups.get(key) ?? []), p]);
+}
+const rows = [...groups.entries()].map(([key, items]) => {
+  const entry = apps.find((e) => e.id === key);
+  return { key, items, entry, app: entry ? byId.get(entry.data.id) : undefined };
+});
+const site = 'https://deeplyai.app';
+const title = kind === 'guide' ? 'Guides for iPhone, CarPlay and your apps – DeeplyAi' : 'Blog – Stories and data from an indie app developer | DeeplyAi';
+const description = kind === 'guide'
+  ? 'Step-by-step guides, fixes and quick answers for iPhone, CarPlay and DeeplyAi apps, written by the developer.'
+  : 'Stories, opinions and original data from Sangtn, the indie developer behind the DeeplyAi apps.';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: section.name,
+  url: `${site}/${section.path}/`,
+  hasPart: posts.map((p) => ({ '@type': kind === 'guide' ? 'TechArticle' : 'BlogPosting', headline: p.data.title, url: `${site}${postUrl(p)}` })),
+};
+---
+<Base path={`/${section.path}/`} title={title} description={description} jsonLd={jsonLd}>
+  <div class="wrap" style="padding-bottom:96px">
+    <header class="page-head">
+      <p class="eyebrow">{section.name}</p>
+      <h1 class="display">{kind === 'guide' ? 'Guides' : 'Blog'}</h1>
+      <p class="lead">{section.blurb} Looking for something else? See the <a href={`/${other.path}/`} style="color:var(--signal)">{other.name.toLowerCase()}</a>.</p>
+    </header>
+    {rows.length === 0 && <p class="lead">The first {section.name.toLowerCase()} posts are on their way.</p>}
+    {rows.map((r) => (
+      <section id={r.key || 'general'} class="hub-group">
+        <h2>
+          {r.app && <img src={r.app.icon} width="40" height="40" alt="" />}
+          {r.entry ? <a href={`/apps/${r.entry.id}/`}>{r.entry.data.name}</a> : 'iPhone & CarPlay'}
+        </h2>
+        <ul class="hub-grid">{r.items.map((p) => <li><PostCard post={p} /></li>)}</ul>
+      </section>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .hub-group { margin-top: 48px; scroll-margin-top: 96px; }
+  .hub-group h2 { display: flex; align-items: center; gap: 12px; font-size: clamp(26px, 3vw, 36px); }
+  .hub-group h2 img { border-radius: 9px; }
+  .hub-group h2 a { text-decoration: none; }
+  .hub-group h2 a:hover { color: var(--signal); }
+  .hub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; margin-top: 16px; }
+</style>

@@ -1,0 +1,159 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import StoreBadge from '../StoreBadge.astro';
+import PostCard from './PostCard.astro';
+import { SECTION, livePosts, postDate, postUrl, type Post } from '../../lib/posts';
+import { GROUPS, byId } from '../../data/catalog';
+
+interface Props { post: Post }
+const { post } = Astro.props;
+const d = post.data;
+const site = 'https://deeplyai.app';
+const path = postUrl(post);
+const section = SECTION[d.kind];
+const { Content } = await render(post);
+
+const entry = d.app ? (await getCollection('apps')).find((e) => e.id === d.app) : undefined;
+const app = entry ? byId.get(entry.data.id) : undefined;
+const appPath = entry ? `/apps/${entry.id}/` : undefined;
+const group = app ? GROUPS[app.group] : undefined;
+const more = (await livePosts()).filter((p) => p.id !== post.id && (d.app ? p.data.app === d.app : p.data.kind === d.kind)).slice(0, 3);
+const updated = d.updated ?? d.published;
+
+const crumbs: [string, string][] = app && entry && group
+  ? [['Home', '/'], ['Apps', '/apps/'], [group.name, `/apps/${app.group}/`], [entry.data.name, appPath!], [section.name, `/${section.path}/`], [d.title, path]]
+  : [['Home', '/'], [section.name, `/${section.path}/`], [d.title, path]];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': d.kind === 'guide' ? 'TechArticle' : 'BlogPosting',
+    headline: d.title,
+    description: d.description,
+    image: [`${site}${app ? app.iconLarge : '/assets/images/og-default.jpg'}`],
+    datePublished: d.published.toISOString(),
+    dateModified: updated.toISOString(),
+    author: { '@type': 'Person', name: 'Sangtn', url: `${site}/about.html`, jobTitle: 'Indie iOS developer' },
+    publisher: { '@type': 'Organization', name: 'DeeplyAi', url: `${site}/`, logo: { '@type': 'ImageObject', url: `${site}/assets/images/apple-touch-icon.png` } },
+    mainEntityOfPage: `${site}${path}`,
+    keywords: d.hashtags.map((h) => h.replace(/^#/, '')).join(', '),
+    ...(entry && { about: { '@type': 'MobileApplication', name: entry.data.name, url: `${site}${appPath}`, operatingSystem: 'iOS' } }),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${site}${p}` })),
+  },
+];
+---
+<Base path={path} title={d.seoTitle ?? `${d.title} | DeeplyAi`} description={d.description} ogType="article" jsonLd={jsonLd}>
+  <Fragment slot="head">
+    {app && <meta name="apple-itunes-app" content={`app-id=${app.id}`} />}
+    <meta property="article:published_time" content={d.published.toISOString()} />
+    <meta property="article:modified_time" content={updated.toISOString()} />
+  </Fragment>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      {crumbs.slice(1, -1).map(([name, p]) => <Fragment><a href={p}>{name}</a><span>/</span></Fragment>)}
+      <span>{d.title}</span>
+    </nav>
+  </div>
+  <article class="post">
+    <header class="wrap post-head">
+      <a class={`post-label post-label-${d.kind}`} href={`/${section.path}/`}>{section.name}</a>
+      <h1>{d.title}</h1>
+      <p class="post-byline">
+        {app && <img src={app.icon} width="32" height="32" alt={`${entry!.data.name} app icon`} />}
+        <span>By <a href="/about.html">Sangtn</a>, indie iOS developer</span>
+        <span>Updated {postDate(updated)}</span>
+        <span>{d.readMinutes} min read</span>
+      </p>
+    </header>
+    <figure class="wrap post-hero">
+      <img src={d.hero} width="1320" height="680" alt={d.heroAlt} />
+      {d.heroCaption && <figcaption>{d.heroCaption}</figcaption>}
+    </figure>
+    <div class="wrap post-layout">
+      <div class="prose post-body"><Content /></div>
+      {app && entry && (
+        <aside class="post-app" aria-label={`${entry.data.name} on the App Store`}>
+          <a href={appPath} class="post-app-id">
+            <img src={app.iconLarge} width="88" height="88" alt={`${entry.data.name} app icon`} />
+            <span><strong>{entry.data.name}</strong><small>{app.line}</small></span>
+          </a>
+          <p class="post-app-meta">{app.price === 0 ? 'Free' : `$${app.price}`} · iOS {app.minimumOs}+</p>
+          <StoreBadge href={app.url} />
+        </aside>
+      )}
+    </div>
+    <footer class="wrap post-foot">
+      {d.hashtags.length > 0 && (
+        <ul class="post-tags" aria-label="Hashtags">{d.hashtags.map((h) => <li>{h.startsWith('#') ? h : `#${h}`}</li>)}</ul>
+      )}
+      {app && entry && (
+        <div class="post-cta">
+          <img src={app.iconLarge} width="72" height="72" alt="" loading="lazy" />
+          <div>
+            <h2>If you want an app for this</h2>
+            <p>{d.appPitch ?? entry.data.description} <em>Disclosure: I build {entry.data.name}.</em></p>
+          </div>
+          <StoreBadge href={app.url} />
+        </div>
+      )}
+      {more.length > 0 && (
+        <Fragment>
+          <h2 class="post-more-title">{entry ? `More about ${entry.data.name}` : `More ${section.name.toLowerCase()}`}</h2>
+          <ul class="post-more">{more.map((p) => <li><PostCard post={p} /></li>)}</ul>
+        </Fragment>
+      )}
+    </footer>
+  </article>
+</Base>
+
+<style>
+  .post-head { padding-block: clamp(28px, 4vw, 48px) 24px; }
+  .post-label { display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; text-decoration: none; }
+  .post-label-guide { background: var(--ink); color: var(--paper); }
+  .post-label-blog { background: var(--signal); color: #fff; }
+  .post-head h1 { margin-top: 16px; max-width: 16em; font-size: clamp(36px, 5.2vw, 72px); }
+  .post-byline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 20px 0 0; color: var(--ink-2); font-size: 15px; }
+  .post-byline img { border-radius: 8px; }
+  .post-byline a { color: var(--ink); }
+  .post-hero { margin-block: 0 clamp(32px, 5vw, 56px); }
+  .post-hero img { width: 100%; height: auto; border-radius: 24px; background: var(--night); }
+  .post-hero figcaption { margin-top: 10px; color: var(--ink-2); font-size: 14px; }
+  .post-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: clamp(32px, 5vw, 72px); align-items: start; }
+  .post-app { position: sticky; top: 96px; display: grid; gap: 14px; padding: 22px; border-radius: 22px; background: var(--paper-2); }
+  .post-app-id { display: flex; gap: 14px; align-items: center; text-decoration: none; }
+  .post-app-id img { flex: none; border-radius: 22.5%; box-shadow: 0 8px 20px #15140f26; }
+  .post-app-id strong { display: block; font-family: var(--display); font-size: 21px; line-height: 1.1; }
+  .post-app-id small { display: block; margin-top: 4px; color: var(--ink-2); font-size: 14px; line-height: 1.35; }
+  .post-app-meta { margin: 0; color: var(--ink-2); font-size: 14px; }
+  .post-foot { padding-block: 40px 96px; }
+  .post-tags { display: flex; flex-wrap: wrap; gap: 8px; max-width: 42em; }
+  .post-tags li { padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; color: var(--ink-2); }
+  .post-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; max-width: 52em; margin-top: 40px; padding: 26px; border-radius: 24px; background: var(--night); color: var(--on-night); }
+  .post-cta img { flex: none; border-radius: 22.5%; }
+  .post-cta div { flex: 1 1 280px; min-width: 0; }
+  .post-cta h2 { font-size: 26px; }
+  .post-cta p { margin: 8px 0 0; color: var(--on-night-2); }
+  .post-cta em { color: var(--on-night); font-style: normal; font-weight: 600; }
+  .post-more-title { margin: 64px 0 16px; font-size: clamp(28px, 3vw, 40px); }
+  .post-more { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; }
+  @media (max-width: 900px) {
+    .post-layout { grid-template-columns: 1fr; }
+    .post-app { position: static; order: -1; grid-template-columns: 1fr auto; align-items: center; }
+    .post-app-meta { display: none; }
+  }
+  @media (max-width: 520px) { .post-app { grid-template-columns: 1fr; } }
+</style>
+<style is:global>
+  .post-body > p:first-child { padding: 18px 20px; border-radius: 16px; background: var(--paper-2); font-size: 19px; line-height: 1.55; }
+  .post-body img { width: 100%; height: auto; margin: 8px 0 4px; border-radius: 18px; }
+  .post-body p:has(> img) + p > em:only-child { display: block; margin-top: -6px; color: var(--ink-2); font-size: 14px; font-style: normal; }
+  .post-body table { width: 100%; margin: 8px 0 1.4em; border-collapse: collapse; font-size: 16px; }
+  .post-body th, .post-body td { padding: 12px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .post-body thead th { font-size: 13px; font-weight: 600; color: var(--ink-2); text-transform: uppercase; letter-spacing: .04em; }
+  .post-body ol { list-style: decimal; }
+  .post-body strong { font-weight: 650; }
+</style>

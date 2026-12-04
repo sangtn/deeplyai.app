@@ -1,0 +1,65 @@
+---
+// The Guides + Blog section shown on an app's page. Renders nothing until the app has a live post.
+import PostCard from './PostCard.astro';
+import { SECTION, livePosts } from '../../lib/posts';
+
+interface Props { app: string; appId: number; name: string }
+const { app, appId, name } = Astro.props;
+const posts = (await livePosts()).filter((p) => p.data.app === app);
+const guides = posts.filter((p) => p.data.kind === 'guide');
+const blog = posts.filter((p) => p.data.kind === 'blog');
+const tabs = [
+  { kind: 'guide' as const, items: guides, all: '/guides/' },
+  { kind: 'blog' as const, items: blog, all: '/blog/' },
+];
+const first = guides.length ? 'guide' : 'blog';
+const group = `posts-${app}`;
+---
+{posts.length > 0 && (
+  <section class="wrap app-posts" aria-labelledby={`${group}-title`}>
+    <div class="app-posts-head">
+      <h2 id={`${group}-title`} class="h-lg">Learn more about {name}</h2>
+      <div class="app-posts-tabs" role="radiogroup" aria-label="Article sections">
+        {tabs.map((t) => (
+          <label>
+            <input type="radio" name={group} value={t.kind} checked={t.kind === first} />
+            <span>{SECTION[t.kind].name} <small>{t.items.length}</small></span>
+          </label>
+        ))}
+      </div>
+    </div>
+    {tabs.map((t) => (
+      <div class={`app-posts-panel app-posts-${t.kind}`}>
+        <p class="app-posts-blurb">{SECTION[t.kind].blurb}</p>
+        {t.items.length > 0 ? (
+          <ul class="app-posts-grid">{t.items.slice(0, 6).map((p) => <li><PostCard post={p} /></li>)}</ul>
+        ) : (
+          <p class="app-posts-empty">No {SECTION[t.kind].name.toLowerCase()} posts for {name} yet. <a href={t.all}>See all {SECTION[t.kind].name.toLowerCase()}</a>.</p>
+        )}
+        {t.items.length > 0 && <a class="app-posts-all" href={t.all}>All {SECTION[t.kind].name.toLowerCase()} →</a>}
+      </div>
+    ))}
+  </section>
+)}
+
+<style>
+  .app-posts { padding-block: clamp(56px, 8vw, 96px) 24px; }
+  .app-posts-head { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: end; justify-content: space-between; }
+  .app-posts-head h2 { font-size: clamp(30px, 3.6vw, 48px); max-width: 14em; }
+  .app-posts-tabs { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--paper-2); }
+  .app-posts-tabs label { position: relative; cursor: pointer; }
+  .app-posts-tabs input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .app-posts-tabs span { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px; font-weight: 600; font-size: 15px; }
+  .app-posts-tabs small { font-size: 13px; color: var(--ink-2); }
+  .app-posts-tabs input:checked + span { background: var(--ink); color: var(--paper); }
+  .app-posts-tabs input:checked + span small { color: var(--on-night-2); }
+  .app-posts-tabs input:focus-visible + span { outline: 2px solid var(--signal); outline-offset: 2px; }
+  .app-posts-panel { display: none; margin-top: 20px; }
+  .app-posts:has(input[value='guide']:checked) .app-posts-guide,
+  .app-posts:has(input[value='blog']:checked) .app-posts-blog { display: block; }
+  .app-posts-blurb { color: var(--ink-2); margin: 0 0 16px; }
+  .app-posts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; }
+  .app-posts-empty { color: var(--ink-2); }
+  .app-posts-empty a, .app-posts-all { color: var(--signal); font-weight: 600; }
+  .app-posts-all { display: inline-block; margin-top: 18px; }
+</style>

@@ -5,6 +5,7 @@
 import Base from '../../layouts/Base.astro';
 import StoreBadge from '../StoreBadge.astro';
 import AppCard from '../AppCard.astro';
+import AppPosts from '../posts/AppPosts.astro';
 import Pic from './Pic.astro';
 import Clip from './Clip.astro';
 import media from '../../data/car-connect-media.json';
@@ -410,6 +411,8 @@ const jsonLd = [
         ))}
       </div>
     </section>
+
+    {!vi && <AppPosts app="car-play-connect" appId={ID} name="Car Connect" />}
 
     <section class="band section">
       <div class="wrap band-in">

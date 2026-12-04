@@ -3,6 +3,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import AppCard from '../../../components/AppCard.astro';
 import StoreBadge from '../../../components/StoreBadge.astro';
+import AppPosts from '../../../components/posts/AppPosts.astro';
 import { surfacesOf } from '../../../data/surfaces';
 import { GROUPS, GROUP_SLUGS, byId, hasRating, inGroup, type GroupSlug } from '../../../data/catalog';
 
@@ -92,6 +93,7 @@ const updated = app && new Date(app.updated).toLocaleDateString('en-US', { year:
     <div class="wrap section" style="padding-top:48px">
       <article class="prose"><Content /></article>
     </div>
+    <AppPosts app={entry.id} appId={entry.data.id} name={entry.data.name} />
     {related.length > 0 && (
       <div class="wrap" style="padding-bottom:96px">
         <h2 class="h-lg" style="font-size:clamp(28px,3vw,40px);margin-bottom:12px">More from {info.name.toLowerCase()}</h2>

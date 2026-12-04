@@ -14,4 +14,26 @@ const apps = defineCollection({
   }),
 });
 
-export const collections = { apps };
+// Guides (how-tos, fixes, quick answers) and Blog (stories, opinion, original data).
+// A post with `app` lives under that app's page: /apps/<app>/guides/<id>/ or /apps/<app>/blog/<id>/.
+const posts = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/posts' }),
+  schema: z.object({
+    title: z.string(),
+    seoTitle: z.string().optional(),
+    description: z.string().max(170),
+    kind: z.enum(['guide', 'blog']),
+    app: z.string().optional(),
+    published: z.coerce.date(),
+    updated: z.coerce.date().optional(),
+    hashtags: z.array(z.string()).default([]),
+    hero: z.string(),
+    heroAlt: z.string(),
+    heroCaption: z.string().optional(),
+    readMinutes: z.number(),
+    appPitch: z.string().optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { apps, posts };

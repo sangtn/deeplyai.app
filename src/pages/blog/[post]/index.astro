@@ -1,0 +1,12 @@
+---
+// A blog post that is not about one app: /blog/<post>/.
+import PostPage from '../../../components/posts/PostPage.astro';
+import { livePosts } from '../../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = (await livePosts()).filter((p) => p.data.kind === 'blog' && !p.data.app);
+  return posts.map((post) => ({ params: { post: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+---
+<PostPage post={post} />

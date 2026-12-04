@@ -1,0 +1,29 @@
+---
+import { SECTION, postDate, postUrl, type Post } from '../../lib/posts';
+import { byId } from '../../data/catalog';
+
+interface Props { post: Post; appId?: number }
+const { post, appId } = Astro.props;
+const app = appId ? byId.get(appId) : undefined;
+---
+<a class="post-card" href={postUrl(post)}>
+  <span class={`post-kind post-kind-${post.data.kind}`}>{SECTION[post.data.kind].name}</span>
+  <strong>{post.data.title}</strong>
+  <span class="post-card-desc">{post.data.description}</span>
+  <span class="post-card-meta">
+    {app && <img src={app.icon} width="24" height="24" alt="" loading="lazy" />}
+    {postDate(post.data.published)} · {post.data.readMinutes} min read
+  </span>
+</a>
+
+<style>
+  .post-card { display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 22px; border-radius: 20px; background: var(--paper-2); text-decoration: none; transition: background-color .2s, transform .25s; }
+  .post-card:hover { transform: translateY(-3px); background: #ded7c6; }
+  .post-card strong { font-family: var(--display); font-size: 21px; font-weight: 650; line-height: 1.15; letter-spacing: -.015em; }
+  .post-card-desc { color: var(--ink-2); font-size: 15px; line-height: 1.45; }
+  .post-card-meta { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 6px; color: var(--ink-2); font-size: 14px; }
+  .post-card-meta img { border-radius: 6px; }
+  .post-kind { align-self: flex-start; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+  .post-kind-guide { background: #15140f; color: var(--paper); }
+  .post-kind-blog { background: var(--signal); color: #fff; }
+</style>
