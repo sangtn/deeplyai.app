@@ -72,6 +72,11 @@ h1,h2,h3{margin:0;letter-spacing:-.025em;line-height:1.04;font-weight:800}
 .top .wrap{display:flex;align-items:center;gap:22px;min-height:64px}
 .brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:700;font-size:17px}
 .brand:hover{text-decoration:none}
+.home{display:flex;align-items:center;opacity:.92}
+.home:hover{opacity:1}
+.home img{display:block;width:110px;height:auto}
+.top .sep{width:1px;height:24px;background:#ffffff26;margin:0 -8px}
+@media (max-width:440px){.home img{width:88px}.brand span{display:none}.top .wrap{gap:16px}.top nav{gap:16px}}
 .brand img{width:32px;height:32px;border-radius:8px}
 .top nav{margin-left:auto;display:flex;align-items:center;gap:24px;font-size:15px}
 .top nav a{color:var(--ink-2)}
@@ -251,7 +256,9 @@ footer .copy{color:var(--ink-3);font-size:12.5px;margin:0}
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="/assets/images/cartv/icon.png" width="32" height="32" alt="">Car.TV</a>
+    <a class="home" href="/" aria-label="DeeplyAi home"><img src="/assets/images/brand/logo-white.svg" width="110" height="24" alt="DeeplyAi"></a>
+    <span class="sep" aria-hidden="true"></span>
+    <a class="brand" href="#top"><img src="/assets/images/cartv/icon.png" width="32" height="32" alt=""><span>Car.TV</span></a>
     <nav aria-label="Car.TV">
       <a class="hide-s" href="#car">CarPlay</a>
       <a class="hide-s" href="#features">Features</a>
