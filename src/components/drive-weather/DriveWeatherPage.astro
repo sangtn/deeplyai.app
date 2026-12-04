@@ -6,6 +6,7 @@ import { getEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import StoreBadge from '../StoreBadge.astro';
 import AppCard from '../AppCard.astro';
+import AppPosts from '../posts/AppPosts.astro';
 import Pic from './Pic.astro';
 import Clip from './Clip.astro';
 import { GROUPS, byId, hasRating, inGroup } from '../../data/catalog';
@@ -290,6 +291,8 @@ const jsonLd = [
     </section>
 
     <!-- CTA ---------------------------------------------------------------->
+    <AppPosts app="drive-weather" appId={entry.data.id} name={entry.data.name} />
+
     <section class="dw-cta">
       <div class="wrap dw-cta-in">
         <img src={app.iconLarge} width="96" height="96" alt="" loading="lazy" />

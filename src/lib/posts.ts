@@ -8,10 +8,11 @@ export const SECTION: Record<Kind, { path: 'guides' | 'blog'; name: string; blur
   blog: { path: 'blog', name: 'Blog', blurb: 'Stories, opinions and original data from the developer.' },
 };
 
-// A post goes live on its `published` date. The daily scheduled build picks up new ones.
+// A post goes live on its `published` date and time. The daily scheduled build picks up new ones.
+// `npm run dev` shows scheduled posts too, so they can be checked before they go live.
 export async function livePosts(): Promise<Post[]> {
   const now = Date.now();
-  const all = await getCollection('posts', (p) => !p.data.draft && p.data.published.getTime() <= now);
+  const all = await getCollection('posts', (p) => !p.data.draft && (import.meta.env.DEV || p.data.published.getTime() <= now));
   return all.sort((a, b) => b.data.published.getTime() - a.data.published.getTime());
 }
 

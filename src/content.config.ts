@@ -29,6 +29,8 @@ const posts = defineCollection({
     hashtags: z.array(z.string()).default([]),
     hero: z.string(),
     heroAlt: z.string(),
+    // Optional real app footage for the hero; `hero` is then its poster.
+    heroVideo: z.string().optional(),
     heroCaption: z.string().optional(),
     readMinutes: z.number(),
     appPitch: z.string().optional(),

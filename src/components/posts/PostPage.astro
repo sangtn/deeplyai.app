@@ -70,7 +70,14 @@ const jsonLd = [
       </p>
     </header>
     <figure class="wrap post-hero">
-      <img src={d.hero} width="1320" height="680" alt={d.heroAlt} />
+      {d.heroVideo ? (
+        <video class="post-hero-video" autoplay muted loop playsinline preload="metadata" poster={d.hero} aria-label={d.heroAlt}>
+          <source src={d.heroVideo.replace(/\.mp4$/, '.webm')} type="video/webm" />
+          <source src={d.heroVideo} type="video/mp4" />
+        </video>
+      ) : (
+        <img src={d.hero} width="1320" height="680" alt={d.heroAlt} />
+      )}
       {d.heroCaption && <figcaption>{d.heroCaption}</figcaption>}
     </figure>
     <div class="wrap post-layout">
@@ -120,7 +127,8 @@ const jsonLd = [
   .post-byline img { border-radius: 8px; }
   .post-byline a { color: var(--ink); }
   .post-hero { margin-block: 0 clamp(32px, 5vw, 56px); }
-  .post-hero img { width: 100%; height: auto; border-radius: 24px; background: var(--night); }
+  .post-hero img, .post-hero-video { display: block; width: 100%; height: auto; border-radius: 24px; background: var(--night); }
+  .post-hero-video { max-height: 680px; object-fit: contain; }
   .post-hero figcaption { margin-top: 10px; color: var(--ink-2); font-size: 14px; }
   .post-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: clamp(32px, 5vw, 72px); align-items: start; }
   .post-app { position: sticky; top: 96px; display: grid; gap: 14px; padding: 22px; border-radius: 22px; background: var(--paper-2); }
@@ -150,6 +158,8 @@ const jsonLd = [
 <style is:global>
   .post-body > p:first-child { padding: 18px 20px; border-radius: 16px; background: var(--paper-2); font-size: 19px; line-height: 1.55; }
   .post-body img { width: 100%; height: auto; margin: 8px 0 4px; border-radius: 18px; }
+  .post-body video { display: block; width: 100%; max-height: 640px; height: auto; margin: 8px auto 4px; border-radius: 18px; background: var(--night); object-fit: contain; }
+  .post-body .post-phone { max-width: 340px; }
   .post-body p:has(> img) + p > em:only-child { display: block; margin-top: -6px; color: var(--ink-2); font-size: 14px; font-style: normal; }
   .post-body table { width: 100%; margin: 8px 0 1.4em; border-collapse: collapse; font-size: 16px; }
   .post-body th, .post-body td { padding: 12px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }

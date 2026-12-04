@@ -8,6 +8,7 @@ import { getEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import StoreBadge from '../StoreBadge.astro';
 import AppCard from '../AppCard.astro';
+import AppPosts from '../posts/AppPosts.astro';
 import Pic from './Pic.astro';
 import Clip from './Clip.astro';
 import media from '../../data/carwidget-media.json';
@@ -296,6 +297,8 @@ const jsonLd = [
     </section>
 
     <!-- CTA ----------------------------------------------------------------->
+    <AppPosts app="carwidget" appId={entry.data.id} name={entry.data.name} />
+
     <section class="cw-cta">
       <div class="wrap cw-cta-in">
         <img src={app.iconLarge} width="96" height="96" alt="" loading="lazy" />
