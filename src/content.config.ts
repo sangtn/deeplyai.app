@@ -11,6 +11,8 @@ const apps = defineCollection({
     description: z.string().max(170),
     tagline: z.string(),
     taglineVi: z.string(),
+    // A hand-built page outside /apps/ (e.g. /cartv-support.html). Links go there, and no /apps/<id>/ page is generated.
+    page: z.string().optional(),
   }),
 });
 

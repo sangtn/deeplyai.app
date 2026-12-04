@@ -4,7 +4,7 @@ seoTitle: "Can CarPlay Widgets Change Automatically? Widget Rotation Explained |
 description: "CarPlay widgets are still images iOS refreshes every few minutes, so they can't animate, but they can rotate. How it works, timing, and limits."
 kind: guide
 app: carwidget
-published: 2026-12-18T15:00:00Z
+published: 2026-12-04T04:04:00Z
 hashtags: ["#CarPlay", "#CarPlayWidgets", "#iOS26", "#CarCustomization", "#iPhoneTips", "#CarWidget"]
 hero: /assets/apps/carwidget/rotation-poster.jpg
 heroVideo: /assets/apps/carwidget/rotation.mp4

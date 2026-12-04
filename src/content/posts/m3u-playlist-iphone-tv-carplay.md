@@ -4,7 +4,7 @@ seoTitle: "Play an M3U Playlist on iPhone, TV and CarPlay: Step by Step | Deeply
 description: "Add an M3U or Xtream playlist on iPhone, get the TV guide working, cast it to a TV and play it on a parked car's CarPlay screen. Step by step."
 kind: guide
 app: car-tv
-published: 2026-12-15T15:00:00Z
+published: 2026-12-04T04:03:00Z
 hashtags: ["#IPTV", "#M3U", "#iPhoneTips", "#CarPlay", "#AirPlay", "#CarTV"]
 hero: /assets/posts/m3u-playlist-iphone-tv-carplay/hero.svg
 heroAlt: "An M3U playlist file sending channels to an iPhone, a TV and a parked car's screen"
@@ -19,11 +19,13 @@ First, a rule that matters: play only playlists you have the right to watch. A p
 
 ## 1. Add the playlist on iPhone
 
-Open the player, tap **+** and pick the kind of source:
+Open the player, tap the blue **+** at the top of any tab and pick the kind of source:
 
-- **M3U or M3U8 URL:** paste the link your provider gave you.
+- **M3U or M3U8:** paste the link your provider gave you, open a playlist file, or scan its QR code.
 - **Xtream Codes:** enter the server address, username and password.
 - **A media server:** Plex, Jellyfin, Emby or WebDAV, if your films live at home.
+
+Add the XMLTV guide link if you have one, then tap **Test & add**. The app checks the playlist before saving it.
 
 In Car.TV, the **Sample playlist** under + has demo channels and short films, so you can try every step before adding your own.
 

@@ -4,7 +4,7 @@ seoTitle: "CarPlay Widgets Not Showing in iOS 26? 6 Fixes That Work | DeeplyAi"
 description: "CarPlay widgets live on their own page to the left of your apps. If they're missing, check these 6 things: iOS version, the Widgets setting, screen size and more."
 kind: guide
 app: carwidget
-published: 2026-12-08T15:00:00Z
+published: 2026-12-04T04:01:00Z
 hashtags: ["#CarPlay", "#CarPlayWidgets", "#iOS26", "#iPhoneTips", "#CarTech", "#CarWidget"]
 hero: /assets/apps/carwidget/drive-poster.jpg
 heroVideo: /assets/apps/carwidget/drive.mp4

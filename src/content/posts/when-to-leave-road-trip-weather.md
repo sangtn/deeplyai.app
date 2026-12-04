@@ -4,7 +4,7 @@ seoTitle: "When to Leave for a Road Trip in Bad Weather: A Simple Method | Deepl
 description: "Leaving 2 hours later can mean driving behind a storm instead of into it. A simple way to compare departure times, with what to watch for ice, wind and rain."
 kind: guide
 app: drive-weather
-published: 2026-12-22T15:00:00Z
+published: 2026-12-04T04:05:00Z
 hashtags: ["#RoadTrip", "#WinterDriving", "#HolidayTravel", "#DrivingTips", "#WeatherForecast", "#DriveWeather"]
 hero: /assets/apps/drive-weather/windscreen-poster.jpg
 heroVideo: /assets/apps/drive-weather/windscreen.mp4

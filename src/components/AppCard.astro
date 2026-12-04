@@ -10,7 +10,7 @@ const external = !entry && !href;
 ---
 <a
   class="app-card"
-  href={href ?? (entry ? `/apps/${entry.id}/` : app.url)}
+  href={href ?? (entry ? (entry.data.page ?? `/apps/${entry.id}/`) : app.url)}
   rel={external ? 'noopener' : undefined}
   data-name={`${app.name} ${line} ${app.line} ${app.storeName}`.toLowerCase()}
 >

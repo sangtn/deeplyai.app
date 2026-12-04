@@ -46,7 +46,7 @@ const jsonLd = {
       <section id={r.key || 'general'} class="hub-group">
         <h2>
           {r.app && <img src={r.app.icon} width="40" height="40" alt="" />}
-          {r.entry ? <a href={`/apps/${r.entry.id}/`}>{r.entry.data.name}</a> : 'iPhone & CarPlay'}
+          {r.entry ? <a href={r.entry.data.page ?? `/apps/${r.entry.id}/`}>{r.entry.data.name}</a> : 'iPhone & CarPlay'}
         </h2>
         <ul class="hub-grid">{r.items.map((p) => <li><PostCard post={p} /></li>)}</ul>
       </section>

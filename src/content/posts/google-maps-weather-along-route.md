@@ -4,7 +4,7 @@ seoTitle: "Does Google Maps Show Weather Along Your Route? What It Shows | Deepl
 description: "Google Maps shows the current weather where you're looking and lets drivers report weather problems, but not a forecast for each point when you get there."
 kind: guide
 app: drive-weather
-published: 2026-12-11T15:00:00Z
+published: 2026-12-04T04:02:00Z
 hashtags: ["#RoadTrip", "#WinterDriving", "#GoogleMaps", "#WeatherAlerts", "#CarPlay", "#DriveWeather"]
 hero: /assets/apps/drive-weather/cp0-poster.jpg
 heroVideo: /assets/apps/drive-weather/cp0.mp4

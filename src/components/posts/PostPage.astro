@@ -16,7 +16,7 @@ const { Content } = await render(post);
 
 const entry = d.app ? (await getCollection('apps')).find((e) => e.id === d.app) : undefined;
 const app = entry ? byId.get(entry.data.id) : undefined;
-const appPath = entry ? `/apps/${entry.id}/` : undefined;
+const appPath = entry ? (entry.data.page ?? `/apps/${entry.id}/`) : undefined;
 const group = app ? GROUPS[app.group] : undefined;
 const more = (await livePosts()).filter((p) => p.id !== post.id && (d.app ? p.data.app === d.app : p.data.kind === d.kind)).slice(0, 3);
 const updated = d.updated ?? d.published;

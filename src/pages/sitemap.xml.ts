@@ -48,7 +48,7 @@ const STATIC_PAGES = ['/', '/vi/', '/vi/apps/', '/vi/apps/lich-van-nien/', '/vi/
 export async function GET() {
   const entries = await getCollection('apps');
   const posts = await livePosts();
-  const paths = [...STATIC_PAGES, '/guides/', '/blog/', ...posts.map(postUrl), ...GROUP_SLUGS.map((g) => `/apps/${g}/`), ...entries.map((e) => `/apps/${e.id}/`), ...SURFACES.map((s) => `/platforms/${s.slug}/`), ...lichPaths(), ...culturePaths()];
+  const paths = [...STATIC_PAGES, '/guides/', '/blog/', ...posts.map(postUrl), ...GROUP_SLUGS.map((g) => `/apps/${g}/`), ...entries.filter((e) => !e.data.page).map((e) => `/apps/${e.id}/`), ...SURFACES.map((s) => `/platforms/${s.slug}/`), ...lichPaths(), ...culturePaths()];
   const urls = paths.map((p) => `  <url><loc>${site}${p}</loc></url>`).join('\n');
   return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`, {
     headers: { 'Content-Type': 'application/xml' },
