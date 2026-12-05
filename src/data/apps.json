@@ -259,8 +259,8 @@
     "genre": "Business",
     "rating": 2.6,
     "ratingCount": 5,
-    "version": "1.2",
-    "updated": "2026-11-13",
+    "version": "1.2.1",
+    "updated": "2026-12-05",
     "minimumOs": "17.6",
     "price": 0,
     "url": "https://apps.apple.com/app/id6760746720?itscg=30200&itsct=apps_box_badge&mttnsubad=6760746720",
@@ -1386,6 +1386,32 @@
       "macOS": "14.0",
       "visionOS": "1.0",
       "watchOS": "10.0"
+    }
+  },
+  {
+    "id": 6841263524,
+    "storeName": "Girl Maps & Car Maps: GirlyGo",
+    "genre": "Navigation",
+    "rating": 0,
+    "ratingCount": 0,
+    "version": "1.0",
+    "updated": "2026-12-05",
+    "minimumOs": "18.0",
+    "price": 0,
+    "url": "https://apps.apple.com/app/id6841263524?itscg=30200&itsct=apps_box_badge&mttnsubad=6841263524",
+    "icon": "/assets/apps/icons/6841263524.webp",
+    "iconLarge": "/assets/apps/icons/6841263524@512.webp",
+    "screenshots": [
+      "/assets/apps/shots/6841263524-1.webp",
+      "/assets/apps/shots/6841263524-2.webp",
+      "/assets/apps/shots/6841263524-3.webp",
+      "/assets/apps/shots/6841263524-4.webp",
+      "/assets/apps/shots/6841263524-5.webp"
+    ],
+    "compatibility": {
+      "macOS": "15.0",
+      "visionOS": "2.0",
+      "watchOS": "11.0"
     }
   }
 ]
