@@ -32,7 +32,7 @@ const cardShot: Record<number, string> = {
   6788231631: '/assets/apps/shots/6788231631-3.webp',
 };
 
-const CARTV_STORE = 'https://apps.apple.com/us/app/car-tv-cast-m3u-iptv-player/id6819389627';
+const CARTV_STORE = 'https://apps.apple.com/app/car-tv-cast-m3u-iptv-player/id6819389627';
 const cartvPoints = vi
   ? ['Danh sách M3U, Xtream Codes, Plex, Jellyfin, Emby và WebDAV của bạn', 'Lịch phát sóng XMLTV thật cho từng kênh', 'Trên màn hình xe với CarPlay khi đỗ xe', 'Truyền lên TV qua AirPlay, Google Cast và DLNA']
   : ['Your own M3U, Xtream Codes, Plex, Jellyfin, Emby and WebDAV', 'A real XMLTV guide for every channel', 'On the car screen with CarPlay while parked', 'Cast to any TV with AirPlay, Google Cast and DLNA'];
@@ -52,7 +52,7 @@ const steps = vi
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Organization', '@id': `${site}#organization`, name: 'DeeplyAi', url: site, logo: `${site}assets/images/apple-touch-icon.png`, email: 'info@deeplyai.app', sameAs: ['https://apps.apple.com/us/developer/deeply-ai/id1809787876'] },
+    { '@type': 'Organization', '@id': `${site}#organization`, name: 'DeeplyAi', url: site, logo: `${site}assets/images/apple-touch-icon.png`, email: 'info@deeplyai.app', sameAs: ['https://apps.apple.com/developer/deeply-ai/id1809787876'] },
     { '@type': 'WebSite', '@id': `${site}#website`, name: 'DeeplyAi', url: site, inLanguage: lang, publisher: { '@id': `${site}#organization` } },
   ],
 };

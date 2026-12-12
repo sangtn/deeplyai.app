@@ -36,6 +36,10 @@ const posts = defineCollection({
     heroCaption: z.string().optional(),
     readMinutes: z.number(),
     appPitch: z.string().optional(),
+    // The seasonal or news hook the post answers, shown as a small label next to Guides/Blog.
+    trend: z.string().optional(),
+    // Short Q&A shown at the end of the post and sent to search engines as FAQPage data.
+    faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
     draft: z.boolean().default(false),
   }),
 });
