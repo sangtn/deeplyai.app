@@ -4,12 +4,19 @@ import Base from '../layouts/Base.astro';
 import StoreBadge from './StoreBadge.astro';
 import SurfaceGrid from './SurfaceGrid.astro';
 import Roadmap from './Roadmap.astro';
+import PostCard from './posts/PostCard.astro';
+import { livePosts } from '../lib/posts';
 import { APPS, GROUPS, GROUP_SLUGS, byId, inGroup } from '../data/catalog';
 
 interface Props { lang: 'en' | 'vi' }
 const { lang } = Astro.props;
 const vi = lang === 'vi';
 const site = 'https://deeplyai.app/';
+
+const appEntries = await getCollection('apps');
+const appIdBySlug = new Map(appEntries.map((e) => [e.id, e.data.id]));
+// Newest Guides and Blog posts, so the home page (the strongest page in search) links straight to them.
+const latestPosts = vi ? [] : (await livePosts()).slice(0, 6);
 
 const featured = (await getCollection('apps')).sort((a, b) => a.data.order - b.data.order).slice(0, 6);
 
@@ -209,6 +216,17 @@ const jsonLd = {
     <div class="center-cta"><a class="btn" href={vi ? '/vi/apps/' : '/apps/'}>{vi ? 'Xem tất cả ứng dụng' : 'See all our apps'}</a></div>
   </section>
 
+  {latestPosts.length > 0 && (
+    <section class="section wrap" aria-labelledby="latest-title" style="padding-top:0">
+      <div class="index-head">
+        <h2 id="latest-title" class="h-lg reveal">Latest guides from the developer.</h2>
+        <p class="lead reveal">Straight answers to the questions people ask about CarPlay, dash cams, road trip weather and their iPhone.</p>
+      </div>
+      <ul class="latest-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin:16px 0 0;padding:0;list-style:none">{latestPosts.map((p) => <li><PostCard post={p} appId={p.data.app ? appIdBySlug.get(p.data.app) : undefined} /></li>)}</ul>
+      <div class="center-cta" style="display:flex;gap:12px;justify-content:center"><a class="btn" href="/guides/">All guides</a><a class="btn" href="/blog/">Blog</a></div>
+    </section>
+  )}
+
   <section class="section wrap" aria-labelledby="how-title" style="padding-top:0">
     <h2 id="how-title" class="h-lg reveal" style="margin-bottom:48px">{vi ? 'Cách chúng tôi làm.' : 'How we work.'}</h2>
     <div class="steps">
@@ -276,3 +294,4 @@ const jsonLd = {
     steps.forEach((step) => observer.observe(step));
   }
 </script>
+
