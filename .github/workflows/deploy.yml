@@ -6,6 +6,7 @@ on:
   schedule:
         # 00:05 Vietnam time, so the Lịch âm "hôm nay" page turns over at midnight.
     - cron: '5 17 * * *'
+    - cron: '5 12 * * *'
   workflow_dispatch:
 
 permissions:
