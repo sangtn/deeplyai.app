@@ -53,6 +53,6 @@ Check **Settings › Camera › Record Video** to see how much one minute takes 
 
 ## When a phone isn't the right tool
 
-If you need recording in a parked car for hours, or you drive daily in desert heat, buy a dedicated dash cam. Many use supercapacitors instead of a lithium battery because they tolerate heat better.
+If you need recording in a parked car for hours, or you drive daily in desert heat, buy a dedicated dash cam. Many use supercapacitors instead of a lithium battery because they tolerate heat better. Not sure your spare phone is up to it? See [which old iPhones work as a dash cam](/apps/roadcam/guides/old-iphone-dash-cam/).
 
 I build RoadCam at DeeplyAI. Its Thermal Guardian steps quality down and tells you why, which beats a recording that silently stops, but it can't make a phone into a heat-proof box. The mount position still does most of the work.

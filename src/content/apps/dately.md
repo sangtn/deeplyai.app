@@ -2,7 +2,7 @@
 id: 6777743758
 order: 24
 name: "Dately"
-title: "Dately – Lock Screen Calendar & Planner | DeeplyAi"
+title: "Dately App – Lock Screen Calendar & Planner for iPhone | DeeplyAi"
 description: "Dately turns your Lock Screen into a schedule board and combines timeline calendar views, prioritized to-dos and habits in one planner."
 tagline: "Your schedule, to-dos and habits on the Lock Screen."
 taglineVi: "Lịch trình, việc cần làm và thói quen ngay trên Màn hình khóa."

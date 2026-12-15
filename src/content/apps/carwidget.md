@@ -2,8 +2,8 @@
 id: 6757487560
 order: 9
 name: "CarWidget"
-title: "CarWidget – CarPlay Widget Maker & Templates | DeeplyAi"
-description: "Make your CarPlay screen your own with CarWidget: hundreds of templates, your own designs and a rotation that switches widgets automatically as you drive."
+title: "CarWidget – CarPlay Widget App, Maker & Templates | DeeplyAi"
+description: "CarWidget is a CarPlay widget app for iPhone: hundreds of templates, your own designs and automatic rotation. Free for 3 custom widgets and 1 rotation."
 tagline: "Make your CarPlay screen yours."
 taglineVi: "Cá nhân hóa màn hình CarPlay theo phong cách của bạn."
 ---

@@ -5,6 +5,7 @@ description: "CarPlay widgets live on their own page to the left of your apps. I
 kind: guide
 app: carwidget
 published: 2026-12-04T04:01:00Z
+updated: 2026-12-15T04:00:00Z
 hashtags: ["#CarPlay", "#CarPlayWidgets", "#iOS26", "#iPhoneTips", "#CarTech", "#CarWidget"]
 hero: /assets/apps/carwidget/drive-poster.jpg
 heroVideo: /assets/apps/carwidget/drive.mp4
@@ -12,6 +13,15 @@ heroAlt: "A car's CarPlay screen showing three widgets beside the app icons whil
 heroCaption: "Widgets sit on the leftmost CarPlay page, next to the app dock."
 readMinutes: 4
 appPitch: "CarWidget lets you design your own CarPlay widgets (clocks, calendars, weather, countdowns and photos) or pick from hundreds of templates, and rotate between them as you drive. Free for 3 custom widgets and 1 rotation; Pro removes ads and unlocks the rest."
+faq:
+  - q: "Where are widgets in CarPlay?"
+    a: "On the leftmost page. Swipe from left to right on the car screen until you pass your first page of apps."
+  - q: "Which iOS version do CarPlay widgets need?"
+    a: "iOS 26 or later. On iOS 18 or earlier there is no widget page in CarPlay."
+  - q: "How do I add widgets to CarPlay?"
+    a: "On your iPhone, open Settings, General, CarPlay, choose your car, tap Widgets, turn on Show Widgets and tap Add Widgets."
+  - q: "Why do I see only one or two CarPlay widgets?"
+    a: "The car's screen size decides how many fit. Some cars show one stack at a time."
 ---
 
 **Short answer:** in most cases the widgets are there, just on a page you haven't opened. CarPlay keeps widgets on the leftmost page, so swipe your finger from left to right on the car screen until you pass your first page of apps. If that page is empty or missing, work through the checks below.
@@ -52,4 +62,4 @@ Unplug the phone or turn the car off and on again. If CarPlay itself started act
 
 ## What widgets can't do in CarPlay
 
-CarPlay shows widgets as still images that iOS refreshes on its own schedule. A clock or a design can change every few minutes, but video never plays in a widget on the car screen. If an app promises "live wallpaper" on CarPlay, that's what it's up against.
+CarPlay shows widgets as still images that iOS refreshes on its own schedule. A clock or a design can change every few minutes, but video never plays in a widget on the car screen. What you can do is [set up a rotation that swaps designs as you drive](/apps/carwidget/guides/carplay-widget-rotation/). Video apps follow a different rule, explained in [why CarPlay video plays only sound while driving](/apps/car-tv/blog/carplay-video-sound-only/). If an app promises "live wallpaper" on CarPlay, that's what it's up against.

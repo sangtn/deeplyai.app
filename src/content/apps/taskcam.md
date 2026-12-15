@@ -2,7 +2,7 @@
 id: 6786546016
 order: 42
 name: "TaskCam"
-title: "TaskCam – Photo Notes to Resume Any Task | DeeplyAi"
+title: "TaskCam App for iPhone – Photo Notes & Task Checklists | DeeplyAi"
 description: "Photograph where you stopped, narrate what is left and let on-device AI draft a checklist. TaskCam helps you resume interrupted hands-on tasks."
 tagline: "Pick up hands-on tasks right where you stopped."
 taglineVi: "Tiếp tục công việc tay chân đúng chỗ bạn đã dừng."

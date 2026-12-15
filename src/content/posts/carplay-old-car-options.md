@@ -1,16 +1,26 @@
 ---
 title: "Can You Add CarPlay to an Old Car Without a Touchscreen?"
-seoTitle: "Add CarPlay to an Old Car Without a Touchscreen: 3 Options | DeeplyAi"
+seoTitle: "CarPlay for Cars Without CarPlay: 3 Options and Costs | DeeplyAi"
 description: "No adapter can add CarPlay to a car without a CarPlay screen. Here are the 3 real options for older cars, what each costs, and which one fits your car."
 kind: guide
 app: car-play-connect
 published: 2026-12-04
+updated: 2026-12-15T04:00:00Z
 hashtags: ["#CarPlay", "#OldCars", "#CarTech", "#iPhoneTips", "#DrivingDashboard", "#CarConnect"]
 hero: /assets/posts/carplay-old-car-options/hero.svg
 heroAlt: "An older car's dashboard with a basic radio and an iPhone on a mount showing a driving dashboard"
 heroCaption: "Most cars from before 2016 have a radio like this one: no CarPlay screen to plug into."
 readMinutes: 4
 appPitch: "Car Connect is a free driving dashboard for iPhone and iPad (with ads; Premium removes them). It gives you maps, music, radio and a speedometer in big buttons in any car, and logs trips for mileage reports. It doesn't add CarPlay to your car, and no app can."
+faq:
+  - q: "Can I get Apple CarPlay in a car without CarPlay?"
+    a: "Yes, with new hardware. Replace the radio with a CarPlay receiver, or add a portable CarPlay screen that plugs into the 12V socket. An adapter or an app alone can't add it."
+  - q: "What is the cheapest way to add CarPlay to an older car?"
+    a: "A portable CarPlay screen, roughly $40 to $160 with no installation. A new head unit usually costs $350 to $900 once it's fitted."
+  - q: "Does a wireless CarPlay adapter work in any car?"
+    a: "No. A wireless adapter only works in a car whose screen already supports wired CarPlay."
+  - q: "Is a phone dashboard app the same as CarPlay?"
+    a: "No. It runs on your iPhone in a mount and never appears on the car's screen. It gives you maps, music and speed in big buttons without buying hardware."
 ---
 
 **Short answer:** not with an adapter alone. Every CarPlay adapter, wired or wireless, needs a screen that already supports CarPlay. If your car has a basic radio, your real options are a new head unit, a portable CarPlay screen, or a phone dashboard app.
@@ -51,4 +61,4 @@ If you don't want to buy hardware yet, put your iPhone in a sturdy mount and use
 | Want CarPlay today without tools | A portable screen |
 | Just want a safer phone setup for now | A dashboard app |
 
-Not sure what your car supports? Car Connect has a [compatibility checklist](/apps/car-play-connect/#compatibility) that walks through it.
+Not sure what your car supports? Car Connect has a [compatibility checklist](/apps/car-play-connect/#compatibility) that walks through it. If you were shown an adapter that claims to work anywhere, read [why no adapter adds CarPlay to any stereo](/apps/car-play-connect/guides/carplay-adapter-any-stereo/) first. And if there's a retired iPhone in a drawer, it can also [work as a dash cam](/apps/roadcam/guides/old-iphone-dash-cam/).
