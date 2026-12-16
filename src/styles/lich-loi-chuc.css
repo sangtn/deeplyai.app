@@ -1,0 +1,63 @@
+/* Lời chúc Tết: toolbar, wish items, share + card dialogs */
+.lc-bar { display: grid; gap: 10px; margin: 8px 0 24px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--la-card); }
+.lc-names { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.lc-names label { display: flex; align-items: center; gap: 8px; }
+.lc-names span { flex: none; width: 52px; font-weight: 600; font-size: 15px; }
+.lc-names input { flex: 1; min-width: 0; min-height: 42px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; font: inherit; }
+.lc-bar-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.lc-hint { margin: 0; color: var(--ink-2); font-size: 13px; }
+
+.lc-intro { max-width: 50em; color: var(--ink-2); font-size: 18px; }
+.lc-toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.lc-toc a { display: inline-block; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; text-decoration: none; }
+.lc-toc a:hover { border-color: var(--la-red); color: var(--la-red); }
+
+.lc-group { margin-bottom: 32px; scroll-margin-top: 90px; }
+.lc-group h2 { margin-bottom: 12px; font-size: clamp(22px, 2.6vw, 28px); }
+.lc-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.lc-item { display: grid; gap: 10px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--la-card); scroll-margin-top: 90px; transition: border-color .3s, box-shadow .3s; }
+.lc-item .lc-text { margin: 0; font-size: 17px; line-height: 1.6; white-space: pre-line; }
+.lc-item.lc-hit { border-color: var(--la-red); box-shadow: 0 0 0 3px #a8231b26; }
+.lc-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.lc-actions button { min-height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font: 600 14px var(--body); cursor: pointer; }
+.lc-actions button:hover { border-color: var(--la-red); color: var(--la-red); }
+.lc-actions button[data-act='copy'] { border-color: var(--la-red); background: var(--la-red); color: #fff; }
+.lc-actions button[data-act='copy']:hover { background: #8d1c15; color: #fff; }
+.lc-actions .lc-anchor { margin-left: auto; align-self: center; color: var(--ink-2); font-size: 13px; text-decoration: none; }
+
+.lc-dialog { width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 20px; background: var(--paper, #f3efe6); color: var(--ink); box-shadow: 0 20px 60px #0005; }
+.lc-dialog::backdrop { background: #15140f99; }
+.lc-dialog-in { position: relative; display: grid; gap: 14px; padding: 22px; }
+.lc-dialog h2 { margin: 0; padding-right: 36px; font-size: 22px; }
+.lc-close { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--paper-2); font-size: 16px; cursor: pointer; }
+.lc-share-preview { margin: 0; max-height: 9em; overflow: auto; padding: 12px 14px; border-radius: 12px; background: #fff; white-space: pre-line; font-size: 15px; }
+.lc-share-grid { display: grid; gap: 8px; grid-template-columns: repeat(2, 1fr); }
+.lc-share-grid a, .lc-share-grid button { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font: 600 15px var(--body); text-decoration: none; cursor: pointer; text-align: center; }
+.lc-share-grid a:hover, .lc-share-grid button:hover { border-color: var(--la-red); color: var(--la-red); }
+.lc-card-dialog { width: min(480px, calc(100vw - 24px)); }
+.lc-card-dialog canvas { width: 100%; height: auto; border-radius: 12px; box-shadow: 0 6px 20px #0002; }
+.lc-themes { display: flex; flex-wrap: wrap; gap: 6px; }
+.lc-themes button { min-height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font: 600 14px var(--body); cursor: pointer; }
+.lc-themes button[aria-pressed='true'] { border-color: var(--la-red); background: var(--la-red); color: #fff; }
+.lc-fonts { display: grid; gap: 6px; }
+.lc-font-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: thin; }
+.lc-fonts-label { flex: none; width: 84px; align-self: center; color: var(--ink-2); font-size: 13px; font-weight: 600; }
+.lc-fonts button { flex: none; min-height: 38px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font-size: 18px; line-height: 1; cursor: pointer; }
+.lc-fonts button[aria-pressed='true'] { border-color: var(--la-red); background: #fbe9e7; color: var(--la-red); box-shadow: inset 0 0 0 1px var(--la-red); }
+.lc-card-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.lc-card-actions button.la-btn { border: 0; cursor: pointer; }
+
+.lc-toast { position: fixed; left: 50%; bottom: 24px; z-index: 100; max-width: calc(100vw - 32px); padding: 10px 18px; border-radius: 999px; background: var(--ink); color: var(--paper); font-weight: 600; font-size: 15px; opacity: 0; transform: translate(-50%, 12px); transition: opacity .2s, transform .2s; pointer-events: none; }
+.lc-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+.lc-cats { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.lc-cat { display: grid; gap: 8px; align-content: start; }
+.lc-cat h3 { margin: 0; font-size: 21px; }
+.lc-cat h3 a { text-decoration: none; }
+.lc-cat h3 a:hover { color: var(--la-red); }
+.lc-cat p { margin: 0; color: var(--ink-2); font-size: 15px; }
+.lc-cat .la-more { margin-top: 4px; }
+.lc-new { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: #fdeccd; color: #7a4b00; font-size: 12px; font-weight: 600; vertical-align: middle; }
+.lc-count { margin-top: 14px; font-weight: 600; }
+.lc-count b { color: var(--la-red); font-family: var(--display); font-size: 1.4em; }
+.lc-related { display: flex; flex-wrap: wrap; gap: 8px; }

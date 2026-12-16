@@ -1,30 +1,96 @@
 ---
 import LichShell from '../../../../components/lich/LichShell.astro';
-import data from '../../../../data/lich/loi-chuc-tet.json';
-import { CULTURE_URL, LOI_CHUC_URL, loiChucUrl } from '../../../../lib/lich/urls';
+import WishTools from '../../../../components/lich/WishTools.astro';
+import { commonFaq, wishCategories, wishTotal, wishYear } from '../../../../lib/lich/loiChuc';
+import { CULTURE_URL, LOI_CHUC_URL, VAN_KHAN_URL, loiChucUrl, tuViYearUrl, xongDatUrl } from '../../../../lib/lich/urls';
 
-const cats = data.categories;
+const site = 'https://deeplyai.app';
+// One standout wish per category for the "hay nhất" list: the first item of its first group.
+const featured = wishCategories.filter((c) => c.slug !== 'tieng-anh' && c.slug !== 'tho-chuc-tet').map((c) => ({ cat: c, w: c.groups[0].items[0] }));
+const faq = [
+  { q: `Có bao nhiêu lời chúc Tết ${wishYear} trên trang?`, a: `Trang có ${wishTotal} lời chúc Tết Đinh Mùi ${wishYear} chia thành ${wishCategories.length} nhóm: ${wishCategories.map((c) => c.name.toLowerCase()).join(', ')}.` },
+  ...commonFaq,
+  { q: 'Lời chúc Tết nào phù hợp gửi sếp, khách hàng?', a: 'Với cấp trên, khách hàng, đối tác nên chọn lời chúc trang trọng, ngắn gọn, xưng hô "em kính chúc anh/chị" hoặc "Kính chúc Quý khách". Tránh các câu hài hước, trêu đùa. Xem nhóm Sếp và Khách hàng để có mẫu phù hợp.' },
+];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: `Lời chúc Tết ${wishYear}`,
+    url: new URL(LOI_CHUC_URL, site).href,
+    inLanguage: 'vi',
+    hasPart: wishCategories.map((c) => ({ '@type': 'WebPage', name: c.phrase, url: new URL(loiChucUrl(c.slug), site).href })),
+  },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
 ---
 <LichShell
-  title="Lời chúc Tết 2027 Đinh Mùi hay, ý nghĩa cho gia đình, bạn bè, sếp, đồng nghiệp"
-  description={`${data.total} lời chúc Tết 2027 Đinh Mùi hay và ý nghĩa, chia theo đối tượng: gia đình, bạn bè, người yêu, đồng nghiệp, sếp, thầy cô, khách hàng. Sao chép một chạm.`}
+  title={`Lời chúc Tết ${wishYear} Đinh Mùi hay, ý nghĩa nhất – ${wishTotal} lời chúc cho mọi người`}
+  description={`${wishTotal} lời chúc Tết ${wishYear} Đinh Mùi hay và ý nghĩa cho người yêu, gia đình, vợ chồng, bạn bè, sếp, đồng nghiệp, thầy cô, khách hàng; lời chúc ngắn gọn, hài hước, tiếng Anh, thơ chúc Tết. Sao chép, chia sẻ, tạo thiệp ảnh.`}
   path={LOI_CHUC_URL}
   crumbs={[{ name: 'Tử vi & văn hóa', href: CULTURE_URL }, { name: 'Lời chúc Tết' }]}
   active="culture"
+  jsonLd={jsonLd}
 >
   <div class="wrap">
     <header class="la-head">
-      <h1>Lời chúc Tết 2027</h1>
-      <p>{data.total} lời chúc Tết Đinh Mùi cho từng đối tượng. Chọn một nhóm để xem tất cả và sao chép.</p>
+      <h1>Lời chúc Tết {wishYear}</h1>
+      <p class="lc-intro">{wishTotal} lời chúc Tết Đinh Mùi {wishYear} cho từng người nhận. Thêm tên người nhận, bấm Sao chép để dán vào tin nhắn, Chia sẻ để gửi qua Zalo, Messenger, hoặc Tạo thiệp để có ảnh chúc Tết riêng.</p>
+      <p class="lc-count" data-tet-count>Tết Đinh Mùi: thứ Bảy 6/2/2027 (mùng 1 tháng Giêng)</p>
     </header>
-    <div class="la-purposes">
-      {cats.map((c) => (
-        <article class="la-card la-purpose">
-          <h2><a href={loiChucUrl(c.slug)}>{c.emoji} Chúc Tết {c.name.toLowerCase().replace('chúc tết chung', 'mọi người')}</a></h2>
-          <ul class="la-wishes la-wishes-preview">{c.items.slice(0, 2).map((w) => <li>{w.text}</li>)}</ul>
-          <p class="la-more"><a href={loiChucUrl(c.slug)}>Xem {c.count} lời chúc</a></p>
-        </article>
-      ))}
-    </div>
+
+    <section aria-labelledby="nhom" class="la-mt">
+      <h2 id="nhom" class="la-h2">Chọn người nhận</h2>
+      <div class="lc-cats">
+        {wishCategories.map((c) => (
+          <article class="la-card lc-cat">
+            <h3><a href={loiChucUrl(c.slug)}>{c.emoji} {c.phrase.replace('Lời chúc Tết cho ', 'Chúc Tết ')}</a>{!c.inApp && <span class="lc-new">Mới</span>}</h3>
+            <p>{c.groups.map((g) => g.label).slice(0, 3).join(' · ')}</p>
+            <p class="la-more"><a href={loiChucUrl(c.slug)}>Xem {c.count} lời chúc →</a></p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="la-block la-mt" aria-labelledby="hay-nhat">
+      <h2 id="hay-nhat" class="la-h2">Lời chúc Tết {wishYear} hay nhất</h2>
+      <WishTools shareTitle={`Lời chúc Tết ${wishYear} hay nhất`} />
+      <ol class="lc-list">
+        {featured.map(({ cat, w }) => (
+          <li class="lc-item" id={w.id} data-wish data-url={`${site}${loiChucUrl(cat.slug)}#${w.id}`}>
+            <p class="lc-text">{w.text}</p>
+            <div class="lc-actions">
+              <button type="button" data-act="copy">Sao chép</button>
+              <button type="button" data-act="share">Chia sẻ</button>
+              <button type="button" data-act="card">Tạo thiệp</button>
+              <a class="lc-anchor" href={loiChucUrl(cat.slug)}>{cat.emoji} {cat.name} →</a>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="la-block" aria-labelledby="hoi-dap">
+      <h2 id="hoi-dap" class="la-h2">Hỏi đáp</h2>
+      <div class="la-faq">{faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+    </section>
+
+    <section class="la-block" aria-labelledby="chuan-bi-tet">
+      <h2 id="chuan-bi-tet" class="la-h2">Chuẩn bị Tết Đinh Mùi {wishYear}</h2>
+      <nav class="lc-related la-chips">
+        <a class="la-chip la-chip-off" href={tuViYearUrl(wishYear)}>Tử vi {wishYear} 12 con giáp</a>
+        <a class="la-chip la-chip-off" href={xongDatUrl(wishYear)}>Tuổi xông đất {wishYear}</a>
+        <a class="la-chip la-chip-off" href={VAN_KHAN_URL}>Văn khấn giao thừa, mùng Một</a>
+      </nav>
+    </section>
   </div>
 </LichShell>
+
+<script>
+  // Countdown to Tết Đinh Mùi (00:00 6/2/2027, UTC+7).
+  const el = document.querySelector<HTMLElement>('[data-tet-count]');
+  const tet = Date.UTC(2027, 1, 5, 17, 0, 0);
+  const days = Math.ceil((tet - Date.now()) / 86400000);
+  if (el && days > 0) el.innerHTML = `Còn <b>${days}</b> ngày nữa là Tết Đinh Mùi (thứ Bảy 6/2/2027)`;
+  else if (el && days > -7) el.textContent = 'Chúc mừng năm mới Đinh Mùi 2027!';
+</script>

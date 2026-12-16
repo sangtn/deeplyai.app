@@ -8,14 +8,14 @@ import { PRAYERS } from '../lib/lich/vankhan';
 import { BOI_SIM_URL, CHI_SLUGS, CULTURE_URL, LE_HOI_URL, LOI_CHUC_URL, SAO_HAN_BIRTH_FROM, SAO_HAN_FROM, SAO_HAN_TO, SAO_HAN_URL, THAN_SO_URL, TU_VI_NGAY_URL, loiChucUrl, saoHanUrl, saoHanYearUrl, tuViChiUrl, tuViYearUrl, xongDatChiUrl, xongDatUrl } from '../lib/lich/urls';
 import { YEARLY_YEAR } from '../lib/lich/tuvi';
 import { XONG_DAT_APP_YEAR } from '../lib/lich/xongdat';
-import greetings from '../data/lich/loi-chuc-tet.json';
+import { wishCategories } from '../lib/lich/loiChuc';
 import { PLACES } from '../lib/lich/weather';
 import { CLOUDKIT_TOKEN, LICH_API } from '../lib/lich/config';
 import { ICLOUD_URL, PUSH_URL, FX_URL, WEATHER_URL, weatherUrl, EVENTS_URL, FEEDS_URL, FINANCE_URL, NOTES_URL, PREGNANCY_URL, SHIFT_URL, TOOLS_URL, VACCINE_URL } from '../lib/lich/urls';
 
 function culturePaths() {
   const out = [...(LICH_API ? [PUSH_URL] : []), ...(CLOUDKIT_TOKEN ? [ICLOUD_URL] : []), FX_URL, WEATHER_URL, ...PLACES.map((p) => weatherUrl(p.slug)), TOOLS_URL, EVENTS_URL, FEEDS_URL, FINANCE_URL, NOTES_URL, PREGNANCY_URL, VACCINE_URL, SHIFT_URL, CULTURE_URL, SAO_HAN_URL, LE_HOI_URL, LOI_CHUC_URL, THAN_SO_URL, BOI_SIM_URL, TU_VI_NGAY_URL, tuViYearUrl(YEARLY_YEAR), xongDatUrl(XONG_DAT_APP_YEAR)];
-  out.push(...greetings.categories.map((c) => loiChucUrl(c.slug)));
+  out.push(...wishCategories.map((c) => loiChucUrl(c.slug)));
   CHI_SLUGS.forEach((_, i) => out.push(tuViChiUrl(YEARLY_YEAR, i), xongDatChiUrl(XONG_DAT_APP_YEAR, i)));
   for (let y = SAO_HAN_FROM; y <= SAO_HAN_TO; y += 1) {
     out.push(saoHanYearUrl(y));

@@ -1,39 +1,106 @@
 ---
 import LichShell from '../../../../../components/lich/LichShell.astro';
-import data from '../../../../../data/lich/loi-chuc-tet.json';
-import { CULTURE_URL, LOI_CHUC_URL, loiChucUrl } from '../../../../../lib/lich/urls';
+import WishTools from '../../../../../components/lich/WishTools.astro';
+import { commonFaq, wishCategories, wishYear } from '../../../../../lib/lich/loiChuc';
+import { CULTURE_URL, LOI_CHUC_URL, VAN_KHAN_URL, loiChucUrl, tuViYearUrl, xongDatUrl } from '../../../../../lib/lich/urls';
 
 export function getStaticPaths() {
-  return data.categories.map((c) => ({ params: { slug: c.slug } }));
+  return wishCategories.map((c) => ({ params: { slug: c.slug } }));
 }
-const c = data.categories.find((x) => x.slug === Astro.params.slug)!;
-const who = c.slug === 'chung' ? 'mọi người' : c.name.toLowerCase();
+const c = wishCategories.find((x) => x.slug === Astro.params.slug)!;
+const site = 'https://deeplyai.app';
+const path = loiChucUrl(c.slug);
+const firstText = c.groups[0].items[0].text.replace(/^(?:\p{Extended_Pictographic}|\uFE0F|\u200D)+\s*/u, '').replace(/\n/g, ' ');
+const seen = new Set<string>();
+const faq = [...c.faq, ...commonFaq].filter((f) => !seen.has(f.q) && seen.add(f.q));
+const others = wishCategories.filter((x) => x.slug !== c.slug);
+
+const heading = c.phrase.startsWith('Lời chúc Tết cho ') ? `Lời chúc Tết ${wishYear} cho ${c.who}` : `${c.phrase} ${wishYear}`;
+const unit = c.slug === 'tho-chuc-tet' ? 'bài thơ' : 'lời chúc';
+const title = `${heading} – ${c.count} ${unit} hay, ý nghĩa`;
+const description = `${c.count} ${heading.charAt(0).toLowerCase()}${heading.slice(1)} Đinh Mùi: ${firstText.slice(0, 80)}… Sao chép, chia sẻ Zalo, Facebook, tạo thiệp ảnh miễn phí.`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: heading,
+    description,
+    inLanguage: 'vi',
+    mainEntityOfPage: new URL(path, site).href,
+    datePublished: '2026-11-20',
+    dateModified: '2026-12-16',
+    author: { '@type': 'Organization', name: 'Lịch Việt – DeeplyAI', url: site },
+    publisher: { '@type': 'Organization', name: 'DeeplyAI', url: site },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: heading,
+    numberOfItems: c.count,
+    itemListElement: c.groups.flatMap((g) => g.items).slice(0, 30).map((w, i) => ({ '@type': 'ListItem', position: i + 1, url: `${new URL(path, site).href}#${w.id}`, name: w.text.replace(/\n/g, ' ').slice(0, 110) })),
+  },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
 ---
 <LichShell
-  title={`Lời chúc Tết 2027 cho ${who} – ${c.count} lời chúc hay, ý nghĩa`}
-  description={`${c.count} lời chúc Tết 2027 Đinh Mùi dành cho ${who}: ${c.items[0].text.replace(/^\S+\s/, '').slice(0, 90)}… Sao chép nhanh để gửi tin nhắn chúc Tết.`}
-  path={loiChucUrl(c.slug)}
+  title={title}
+  description={description}
+  path={path}
   crumbs={[{ name: 'Tử vi & văn hóa', href: CULTURE_URL }, { name: 'Lời chúc Tết', href: LOI_CHUC_URL }, { name: c.name }]}
   active="culture"
+  jsonLd={jsonLd}
 >
   <div class="wrap">
     <header class="la-head">
-      <h1>{c.emoji} Lời chúc Tết cho {who}</h1>
-      <p>{c.count} lời chúc Tết Đinh Mùi 2027. Bấm “Sao chép” để dán vào tin nhắn.</p>
+      <h1>{c.emoji} {heading}</h1>
+      <p class="lc-intro">{c.intro}</p>
+      <ul class="lc-toc" aria-label="Mục lục">
+        {c.groups.map((g) => <li><a href={`#${g.id}`}>{g.label} ({g.items.length})</a></li>)}
+      </ul>
     </header>
-    <ul class="la-wishes">
-      {c.items.map((w) => <li><p>{w.text}</p><button type="button" class="la-copy" data-copy-wish>Sao chép</button></li>)}
-    </ul>
-    <nav class="la-chips la-mt" aria-label="Nhóm khác">{data.categories.filter((x) => x.slug !== c.slug).map((x) => <a class="la-chip la-chip-hol" href={loiChucUrl(x.slug)}>{x.emoji} {x.name}</a>)}</nav>
+
+    <WishTools shareTitle={heading} />
+
+    {c.groups.map((g) => (
+      <section class="lc-group" id={g.id} aria-labelledby={`${g.id}-h`}>
+        <h2 id={`${g.id}-h`}>{g.label}</h2>
+        <ol class="lc-list">
+          {g.items.map((w) => (
+            <li class="lc-item" id={w.id} data-wish>
+              <p class="lc-text">{w.text}</p>
+              <div class="lc-actions">
+                <button type="button" data-act="copy">Sao chép</button>
+                <button type="button" data-act="share">Chia sẻ</button>
+                <button type="button" data-act="card">Tạo thiệp</button>
+                <a class="lc-anchor" href={`#${w.id}`} aria-label="Link tới lời chúc này">#</a>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+
+    <section class="la-block" aria-labelledby="nhom-khac">
+      <h2 id="nhom-khac" class="la-h2">Lời chúc Tết cho người khác</h2>
+      <nav class="la-chips" aria-label="Nhóm lời chúc khác">
+        {others.map((x) => <a class="la-chip la-chip-hol" href={loiChucUrl(x.slug)}>{x.emoji} {x.name} ({x.count})</a>)}
+      </nav>
+    </section>
+
+    <section class="la-block" aria-labelledby="hoi-dap">
+      <h2 id="hoi-dap" class="la-h2">Hỏi đáp</h2>
+      <div class="la-faq">{faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+    </section>
+
+    <section class="la-block" aria-labelledby="chuan-bi-tet">
+      <h2 id="chuan-bi-tet" class="la-h2">Chuẩn bị Tết Đinh Mùi {wishYear}</h2>
+      <nav class="lc-related la-chips">
+        <a class="la-chip la-chip-off" href={tuViYearUrl(wishYear)}>Tử vi {wishYear} 12 con giáp</a>
+        <a class="la-chip la-chip-off" href={xongDatUrl(wishYear)}>Tuổi xông đất {wishYear}</a>
+        <a class="la-chip la-chip-off" href={VAN_KHAN_URL}>Văn khấn giao thừa, mùng Một</a>
+        <a class="la-chip la-chip-off" href={LOI_CHUC_URL}>Tất cả lời chúc Tết {wishYear}</a>
+      </nav>
+    </section>
   </div>
 </LichShell>
-
-<script>
-  document.querySelectorAll<HTMLButtonElement>('[data-copy-wish]').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const text = btn.previousElementSibling?.textContent ?? '';
-      try { await navigator.clipboard.writeText(text); btn.textContent = 'Đã chép'; } catch { btn.textContent = 'Lỗi'; }
-      setTimeout(() => { btn.textContent = 'Sao chép'; }, 1800);
-    });
-  });
-</script>

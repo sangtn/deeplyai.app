@@ -1,0 +1,465 @@
+---
+// Toolbar (recipient/sender names, random pick, page share) plus the share and card dialogs.
+// Works with any markup that has [data-wish] items holding a .lc-text and buttons [data-act].
+import '@fontsource/alegreya/700.css';
+import '@fontsource/water-brush/400.css';
+import '@fontsource/vujahday-script/400.css';
+import '@fontsource/updock/400.css';
+import '@fontsource/dancing-script/700.css';
+import '@fontsource/charm/700.css';
+import '@fontsource/chonburi/400.css';
+import '@fontsource/yeseva-one/400.css';
+import '@fontsource/bevan/400.css';
+import '@fontsource/playfair-display/700.css';
+import '@fontsource/sansita-swashed/700.css';
+import '@fontsource/sigmar-one/400.css';
+import '@fontsource/lobster/400.css';
+import '@fontsource/pattaya/400.css';
+import '@fontsource/pacifico/400.css';
+import '@fontsource/patrick-hand/400.css';
+import '@fontsource/sriracha/400.css';
+import '@fontsource/bungee/400.css';
+import '../../styles/lich-loi-chuc.css';
+
+// Card fonts: open-licensed (OFL) fonts that ship a Vietnamese subset, checked visually with
+// stacked marks (ế ổ ặ ữ ằ). "Hà Nội xưa" / "Sài Gòn xưa" are style groups evoking old shop signs,
+// not the commercial fonts sold under those names.
+// scale = body size relative to Alegreya, lh = line height factor.
+const CARD_FONTS = [
+  { group: 'Thư pháp', id: 'thu-phap', label: 'Thư pháp cọ', family: 'Water Brush', weight: 400, scale: 1.18, lh: 1.32 },
+  { group: 'Thư pháp', id: 'thu-phap-manh', label: 'Thư pháp mảnh', family: 'Vujahday Script', weight: 400, scale: 1.12, lh: 1.4 },
+  { group: 'Thư pháp', id: 'thu-phap-mem', label: 'Thư pháp mềm', family: 'Updock', weight: 400, scale: 1.3, lh: 1.25 },
+  { group: 'Thư pháp', id: 'but-muc', label: 'Bút mực', family: 'Dancing Script', weight: 700, scale: 1.12, lh: 1.32 },
+  { group: 'Thư pháp', id: 'bay-buom', label: 'Bay bướm', family: 'Charm', weight: 700, scale: 1.05, lh: 1.5 },
+  { group: 'Hà Nội xưa', id: 'ha-noi-xua', label: 'Hà Nội xưa', family: 'Chonburi', weight: 400, scale: 0.92, lh: 1.5 },
+  { group: 'Hà Nội xưa', id: 'pho-co', label: 'Phố cổ', family: 'Yeseva One', weight: 400, scale: 1, lh: 1.38 },
+  { group: 'Hà Nội xưa', id: 'bao-tet', label: 'Báo Tết', family: 'Bevan', weight: 400, scale: 0.84, lh: 1.42 },
+  { group: 'Hà Nội xưa', id: 'co-dien', label: 'Cổ điển', family: 'Alegreya', weight: 700, scale: 1, lh: 1.35 },
+  { group: 'Hà Nội xưa', id: 'sang-trong', label: 'Sang trọng', family: 'Playfair Display', weight: 700, scale: 0.92, lh: 1.38 },
+  { group: 'Sài Gòn xưa', id: 'sai-gon-xua', label: 'Sài Gòn xưa', family: 'Sansita Swashed', weight: 700, scale: 1, lh: 1.38 },
+  { group: 'Sài Gòn xưa', id: 'bang-hieu', label: 'Bảng hiệu', family: 'Sigmar One', weight: 400, scale: 0.82, lh: 1.45 },
+  { group: 'Sài Gòn xưa', id: 'thiep-xua', label: 'Thiệp xưa', family: 'Lobster', weight: 400, scale: 1, lh: 1.38 },
+  { group: 'Sài Gòn xưa', id: 'rap-hat', label: 'Rạp hát', family: 'Pattaya', weight: 400, scale: 1, lh: 1.45 },
+  { group: 'Sài Gòn xưa', id: 'tron-mem', label: 'Tròn mềm', family: 'Pacifico', weight: 400, scale: 0.86, lh: 1.6 },
+  { group: 'Hiện đại', id: 'viet-tay', label: 'Viết tay', family: 'Patrick Hand', weight: 400, scale: 1.08, lh: 1.32 },
+  { group: 'Hiện đại', id: 'phan-bang', label: 'Phấn bảng', family: 'Sriracha', weight: 400, scale: 1, lh: 1.45 },
+  { group: 'Hiện đại', id: 'in-hoa', label: 'In hoa', family: 'Bungee', weight: 400, scale: 0.78, lh: 1.4 },
+];
+const DEFAULT_FONT = 'thu-phap';
+const FONT_GROUPS = [...new Set(CARD_FONTS.map((f) => f.group))];
+
+interface Props { shareTitle: string; random?: boolean }
+const { shareTitle, random = true } = Astro.props;
+---
+<div class="lc-bar" data-share-title={shareTitle}>
+  <div class="lc-names">
+    <label><span>Gửi</span><input type="text" id="lc-to" maxlength="40" placeholder="Tên người nhận, vd: Mẹ, Em yêu" autocomplete="off" /></label>
+    <label><span>Ký tên</span><input type="text" id="lc-from" maxlength="40" placeholder="Tên của bạn" autocomplete="off" /></label>
+  </div>
+  <div class="lc-bar-actions">
+    {random && <button type="button" class="la-copy" data-random>🎲 Chọn ngẫu nhiên</button>}
+    <button type="button" class="la-copy" data-share-page>↗ Chia sẻ trang này</button>
+  </div>
+  <p class="lc-hint">Tên được thêm vào đầu và cuối lời chúc khi sao chép, chia sẻ, tạo thiệp. Chỉ lưu trên máy bạn.</p>
+</div>
+
+<dialog class="lc-dialog" id="lc-share" aria-labelledby="lc-share-title">
+  <form method="dialog" class="lc-dialog-in">
+    <h2 id="lc-share-title">Chia sẻ lời chúc</h2>
+    <p class="lc-share-preview" data-preview></p>
+    <div class="lc-share-grid">
+      <a data-net="facebook" target="_blank" rel="noopener">Facebook</a>
+      <a data-net="messenger" target="_blank" rel="noopener">Messenger</a>
+      <a data-net="zalo" target="_blank" rel="noopener">Zalo</a>
+      <a data-net="telegram" target="_blank" rel="noopener">Telegram</a>
+      <a data-net="x" target="_blank" rel="noopener">X (Twitter)</a>
+      <a data-net="email">Email</a>
+      <button type="button" data-net="copy">Sao chép lời chúc + link</button>
+      <button type="button" data-net="link">Sao chép link</button>
+    </div>
+    <p class="lc-hint">Messenger và Zalo: lời chúc đã được chép sẵn, chỉ cần dán vào khung chat.</p>
+    <button class="lc-close" value="close" aria-label="Đóng">✕</button>
+  </form>
+</dialog>
+
+<dialog class="lc-dialog lc-card-dialog" id="lc-card" aria-labelledby="lc-card-title">
+  <form method="dialog" class="lc-dialog-in">
+    <h2 id="lc-card-title">Thiệp chúc Tết Đinh Mùi 2027</h2>
+    <div class="lc-themes" role="radiogroup" aria-label="Mẫu thiệp">
+      <button type="button" data-theme="do" aria-pressed="true">Đỏ son</button>
+      <button type="button" data-theme="vang" aria-pressed="false">Vàng mai</button>
+      <button type="button" data-theme="dao" aria-pressed="false">Hồng đào</button>
+      <button type="button" data-theme="xanh" aria-pressed="false">Ngọc bích</button>
+    </div>
+    <div class="lc-fonts" role="radiogroup" aria-label="Kiểu chữ" data-default-font={DEFAULT_FONT}>
+      {FONT_GROUPS.map((g) => (
+        <div class="lc-font-row">
+          <span class="lc-fonts-label">{g}</span>
+          {CARD_FONTS.filter((f) => f.group === g).map((f) => (
+            <button type="button" data-font={f.id} data-family={f.family} data-weight={f.weight} data-scale={f.scale} data-lh={f.lh} aria-pressed={String(f.id === DEFAULT_FONT)} style={`font-family:'${f.family}',serif;font-weight:${f.weight}`}>{f.label}</button>
+          ))}
+        </div>
+      ))}
+    </div>
+    <canvas width="1080" height="1350" aria-label="Ảnh thiệp chúc Tết"></canvas>
+    <div class="lc-card-actions">
+      <button type="button" class="la-btn" data-card-share>Chia sẻ ảnh</button>
+      <button type="button" class="la-copy" data-card-download>Tải ảnh</button>
+    </div>
+    <button class="lc-close" value="close" aria-label="Đóng">✕</button>
+  </form>
+</dialog>
+
+<div class="lc-toast" role="status" aria-live="polite"></div>
+
+<script>
+  const PAGE_URL = location.origin + location.pathname;
+  const bar = document.querySelector<HTMLElement>('.lc-bar')!;
+  const toInput = document.getElementById('lc-to') as HTMLInputElement;
+  const fromInput = document.getElementById('lc-from') as HTMLInputElement;
+  const toast = document.querySelector<HTMLElement>('.lc-toast')!;
+  const shareDlg = document.getElementById('lc-share') as HTMLDialogElement;
+  const cardDlg = document.getElementById('lc-card') as HTMLDialogElement;
+  const canvas = cardDlg.querySelector('canvas')!;
+
+  const KEY = 'lc-names';
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+    toInput.value = saved.to || '';
+    fromInput.value = saved.from || '';
+  } catch { /* ignore */ }
+  const saveNames = () => {
+    try { localStorage.setItem(KEY, JSON.stringify({ to: toInput.value.trim(), from: fromInput.value.trim() })); } catch { /* ignore */ }
+  };
+  toInput.addEventListener('input', saveNames);
+  fromInput.addEventListener('input', saveNames);
+
+  let toastTimer = 0;
+  function say(msg: string) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => toast.classList.remove('show'), 2200);
+  }
+
+  function track(action: string, id = '') {
+    const w = window as unknown as { gtag?: (...a: unknown[]) => void };
+    w.gtag?.('event', `wish_${action}`, { wish_id: id, page_path: location.pathname });
+  }
+
+  const rawText = (li: HTMLElement) => li.querySelector('.lc-text')?.textContent?.trim() ?? '';
+  function compose(text: string) {
+    const to = toInput.value.trim();
+    const from = fromInput.value.trim();
+    return `${to ? `Gửi ${to},\n` : ''}${text}${from ? `\n— ${from}` : ''}`;
+  }
+  const wishUrl = (id: string) => `${PAGE_URL}#${id}`;
+  const withLink = (text: string, url: string) => `${text}\n\n🧧 Thêm lời chúc Tết 2027: ${url}`;
+
+  async function copy(text: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.append(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    }
+  }
+
+  function openShareDialog(text: string, url: string) {
+    const full = withLink(text, url);
+    shareDlg.querySelector<HTMLElement>('[data-preview]')!.textContent = text;
+    const enc = encodeURIComponent;
+    const links: Record<string, string> = {
+      facebook: `https://www.facebook.com/sharer/sharer.php?u=${enc(url)}&quote=${enc(text)}`,
+      messenger: `https://www.messenger.com/`,
+      zalo: `https://chat.zalo.me/`,
+      telegram: `https://t.me/share/url?url=${enc(url)}&text=${enc(text)}`,
+      x: `https://twitter.com/intent/tweet?text=${enc(text.slice(0, 220))}&url=${enc(url)}`,
+      email: `mailto:?subject=${enc('Chúc mừng năm mới 2027')}&body=${enc(full)}`,
+    };
+    shareDlg.querySelectorAll<HTMLAnchorElement>('a[data-net]').forEach((a) => {
+      a.href = links[a.dataset.net!];
+      a.onclick = () => {
+        if (a.dataset.net === 'messenger' || a.dataset.net === 'zalo' || a.dataset.net === 'facebook') copy(full);
+        track('share', a.dataset.net);
+      };
+    });
+    shareDlg.querySelector<HTMLButtonElement>('[data-net="copy"]')!.onclick = async () => { if (await copy(full)) say('Đã chép lời chúc kèm link'); };
+    shareDlg.querySelector<HTMLButtonElement>('[data-net="link"]')!.onclick = async () => { if (await copy(url)) say('Đã chép link'); };
+    shareDlg.showModal();
+  }
+
+  async function share(text: string, url: string, id: string) {
+    track('share', id);
+    const full = withLink(text, url);
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+      try { await navigator.share({ title: bar.dataset.shareTitle, text: full }); return; } catch (e) {
+        if ((e as DOMException).name === 'AbortError') return;
+      }
+    }
+    openShareDialog(text, url);
+  }
+
+  // ---------- Card (canvas) ----------
+  type Theme = { bg: [string, string]; ink: string; accent: string; sub: string; flower: string; flowerCore: string };
+  const THEMES: Record<string, Theme> = {
+    do: { bg: ['#c8161d', '#6e0a0e'], ink: '#fff4d6', accent: '#f5c451', sub: '#ffd98a', flower: '#f7c948', flowerCore: '#c8161d' },
+    vang: { bg: ['#fff6dc', '#f3cf73'], ink: '#6e1410', accent: '#b3261e', sub: '#8a3b12', flower: '#f2b705', flowerCore: '#b3261e' },
+    dao: { bg: ['#fff0f3', '#f5b3c3'], ink: '#5e1230', accent: '#c2185b', sub: '#8a2050', flower: '#f06292', flowerCore: '#fff3c4' },
+    xanh: { bg: ['#0f5c4d', '#06322a'], ink: '#fdf3d7', accent: '#e8c56a', sub: '#f2d98f', flower: '#f6d36b', flowerCore: '#b3261e' },
+  };
+  type CardFont = { id: string; family: string; weight: number; scale: number; lh: number };
+  const fontBtns = [...cardDlg.querySelectorAll<HTMLButtonElement>('[data-font]')];
+  const FONTS: CardFont[] = fontBtns.map((b) => ({ id: b.dataset.font!, family: b.dataset.family!, weight: +b.dataset.weight!, scale: +b.dataset.scale!, lh: +b.dataset.lh! }));
+  const PREF = 'lc-card-style';
+  let theme = 'do';
+  const DEFAULT = FONTS.find((f) => f.id === cardDlg.querySelector<HTMLElement>('.lc-fonts')?.dataset.defaultFont) ?? FONTS[0];
+  let font = DEFAULT;
+  try {
+    const p = JSON.parse(localStorage.getItem(PREF) || '{}');
+    if (p.theme in THEMES) theme = p.theme;
+    font = FONTS.find((f) => f.id === p.font) ?? font;
+  } catch { /* ignore */ }
+  const savePref = () => { try { localStorage.setItem(PREF, JSON.stringify({ theme, font: font.id })); } catch { /* ignore */ } };
+  const syncPressed = () => {
+    cardDlg.querySelectorAll('[data-theme]').forEach((x) => x.setAttribute('aria-pressed', String((x as HTMLElement).dataset.theme === theme)));
+    fontBtns.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.font === font.id)));
+  };
+  syncPressed();
+  let drawSeq = 0;
+  let cardText = '';
+  let cardId = '';
+
+  function blossom(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, t: Theme, rot = 0) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    ctx.fillStyle = t.flower;
+    for (let i = 0; i < 5; i++) {
+      ctx.rotate((Math.PI * 2) / 5);
+      ctx.beginPath();
+      ctx.ellipse(0, -r * 0.62, r * 0.42, r * 0.58, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.fillStyle = t.flowerCore;
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.22, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function branch(ctx: CanvasRenderingContext2D, t: Theme, flip: boolean) {
+    ctx.save();
+    if (flip) { ctx.translate(1080, 1350); ctx.rotate(Math.PI); }
+    ctx.strokeStyle = t.accent;
+    ctx.globalAlpha = 0.55;
+    ctx.lineWidth = 7;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-10, 210);
+    ctx.quadraticCurveTo(140, 170, 250, 60);
+    ctx.moveTo(120, 180);
+    ctx.quadraticCurveTo(200, 200, 330, 150);
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+    const pts: [number, number, number][] = [[250, 60, 34], [190, 120, 26], [330, 150, 30], [80, 190, 24], [270, 175, 20], [140, 150, 18]];
+    pts.forEach(([x, y, r], i) => blossom(ctx, x, y, r, t, i));
+    ctx.restore();
+  }
+
+  function wrap(ctx: CanvasRenderingContext2D, text: string, maxW: number) {
+    const lines: string[] = [];
+    for (const para of text.split('\n')) {
+      let line = '';
+      for (const word of para.split(/\s+/)) {
+        const test = line ? `${line} ${word}` : word;
+        if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = word; } else line = test;
+      }
+      lines.push(line);
+    }
+    return lines;
+  }
+
+  async function drawCard() {
+    const seq = ++drawSeq;
+    const t = THEMES[theme];
+    const f = font;
+    const ctx = canvas.getContext('2d')!;
+    const W = 1080;
+    const H = 1350;
+    const to = toInput.value.trim();
+    const from = fromInput.value.trim();
+    const body = cardText.replace(/^(?:\p{Extended_Pictographic}|\uFE0F|\u200D)+\s*/u, '');
+    const face = (px: number) => `${f.weight} ${Math.round(px)}px "${f.family}", Alegreya, Georgia, serif`;
+    // Pass the text so the browser fetches the Vietnamese subset (unicode-range) and not only Latin.
+    const sample = `Chúc Mừng Năm Mới ${body} Gửi ${to} ${from}`;
+    try {
+      await Promise.all([document.fonts.load(face(60), sample), document.fonts.load('600 30px "Be Vietnam Pro"', `XUÂN ĐINH MÙI ${sample}`)]);
+    } catch { /* fall back */ }
+    if (seq !== drawSeq) return; // a newer draw started while fonts loaded
+    const g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, t.bg[0]);
+    g.addColorStop(1, t.bg[1]);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = t.accent;
+    ctx.lineWidth = 4;
+    ctx.strokeRect(40, 40, W - 80, H - 80);
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(56, 56, W - 112, H - 112);
+    branch(ctx, t, false);
+    branch(ctx, t, true);
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = t.sub;
+    ctx.font = '600 30px "Be Vietnam Pro", sans-serif';
+    ctx.fillText('X U Â N   Đ I N H   M Ù I   2 0 2 7', W / 2, 300);
+    ctx.fillStyle = t.accent;
+    let titleSize = 88 * f.scale;
+    ctx.font = face(titleSize);
+    const titleW = ctx.measureText('Chúc Mừng Năm Mới').width;
+    if (titleW > 900) { titleSize *= 900 / titleW; ctx.font = face(titleSize); }
+    ctx.fillText('Chúc Mừng Năm Mới', W / 2, 400);
+    ctx.fillRect(W / 2 - 60, 430, 120, 4);
+
+    const top = to ? 560 : 500;
+    const bottom = from ? 1060 : 1120;
+    let size = 64 * f.scale;
+    let lines: string[] = [];
+    let lh = 0;
+    while (size >= 26) {
+      ctx.font = face(size);
+      lines = wrap(ctx, body, 820);
+      lh = size * f.lh;
+      if (lines.length * lh <= bottom - top) break;
+      size -= 2;
+    }
+    ctx.fillStyle = t.ink;
+    if (to) {
+      ctx.font = face(40 * f.scale);
+      ctx.fillText(`Gửi ${to},`, W / 2, 520);
+    }
+    ctx.font = face(size);
+    const blockH = lines.length * lh;
+    let y = top + (bottom - top - blockH) / 2 + size;
+    for (const l of lines) { ctx.fillText(l, W / 2, y); y += lh; }
+    if (from) {
+      ctx.font = face(40 * f.scale);
+      ctx.fillText(`— ${from} —`, W / 2, 1120);
+    }
+    ctx.fillStyle = t.sub;
+    ctx.globalAlpha = 0.85;
+    ctx.font = '600 24px "Be Vietnam Pro", sans-serif';
+    ctx.fillText('🐐  deeplyai.app/vi/lich-am/loi-chuc-tet', W / 2, H - 92);
+    ctx.globalAlpha = 1;
+  }
+
+  function cardBlob() {
+    return new Promise<Blob | null>((res) => canvas.toBlob(res, 'image/png'));
+  }
+
+  cardDlg.querySelectorAll<HTMLButtonElement>('[data-theme]').forEach((b) => {
+    b.addEventListener('click', () => {
+      theme = b.dataset.theme!;
+      syncPressed();
+      savePref();
+      drawCard();
+    });
+  });
+  fontBtns.forEach((b) => {
+    b.addEventListener('click', () => {
+      font = FONTS.find((f) => f.id === b.dataset.font) ?? DEFAULT;
+      syncPressed();
+      savePref();
+      drawCard();
+      track('card_font', font.id);
+    });
+  });
+  cardDlg.querySelector('[data-card-download]')!.addEventListener('click', async () => {
+    const blob = await cardBlob();
+    if (!blob) return;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `thiep-chuc-tet-2027-${cardId || 'deeplyai'}.png`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    track('card_download', cardId);
+  });
+  cardDlg.querySelector('[data-card-share]')!.addEventListener('click', async () => {
+    const blob = await cardBlob();
+    if (!blob) return;
+    const file = new File([blob], 'thiep-chuc-tet-2027.png', { type: 'image/png' });
+    track('card_share', cardId);
+    if (navigator.canShare?.({ files: [file] })) {
+      try { await navigator.share({ files: [file], text: compose(cardText) }); } catch { /* cancelled */ }
+    } else {
+      try {
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        say('Đã chép ảnh thiệp, dán vào khung chat để gửi');
+      } catch {
+        say('Trình duyệt chưa hỗ trợ chia sẻ ảnh, hãy bấm "Tải ảnh"');
+      }
+    }
+  });
+
+  // ---------- Item actions ----------
+  document.addEventListener('click', async (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-act]');
+    if (!btn) return;
+    const li = btn.closest<HTMLElement>('[data-wish]');
+    if (!li) return;
+    const text = compose(rawText(li));
+    const id = li.id;
+    const act = btn.dataset.act;
+    if (act === 'copy') {
+      const ok = await copy(text);
+      btn.textContent = ok ? '✓ Đã chép' : 'Lỗi';
+      say(ok ? 'Đã sao chép, dán vào tin nhắn để gửi' : 'Không sao chép được');
+      setTimeout(() => { btn.textContent = 'Sao chép'; }, 1800);
+      track('copy', id);
+    } else if (act === 'share') {
+      share(text, li.dataset.url || wishUrl(id), id);
+    } else if (act === 'card') {
+      cardText = rawText(li);
+      cardId = id;
+      cardDlg.showModal();
+      drawCard();
+      track('card', id);
+    }
+  });
+
+  [shareDlg, cardDlg].forEach((d) => d.addEventListener('click', (e) => { if (e.target === d) d.close(); }));
+  [toInput, fromInput].forEach((i) => i.addEventListener('change', () => { if (cardDlg.open) drawCard(); }));
+
+  bar.querySelector('[data-share-page]')?.addEventListener('click', () => {
+    share(bar.dataset.shareTitle || document.title, PAGE_URL, 'page');
+  });
+
+  bar.querySelector('[data-random]')?.addEventListener('click', () => {
+    const all = [...document.querySelectorAll<HTMLElement>('[data-wish]')];
+    if (!all.length) return;
+    const li = all[Math.floor(Math.random() * all.length)];
+    document.querySelectorAll('.lc-hit').forEach((x) => x.classList.remove('lc-hit'));
+    li.classList.add('lc-hit');
+    li.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    track('random', li.id);
+  });
+
+  // Deep link: /...#wish-id highlights that wish.
+  if (location.hash.length > 1) {
+    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target?.matches('[data-wish]')) {
+      target.classList.add('lc-hit');
+      setTimeout(() => target.scrollIntoView({ block: 'center' }), 50);
+    }
+  }
+</script>
