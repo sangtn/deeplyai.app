@@ -43,13 +43,17 @@ function lichPaths() {
 }
 
 const site = 'https://deeplyai.app';
-const STATIC_PAGES = ['/', '/vi/', '/vi/apps/', '/vi/apps/lich-van-nien/', '/vi/apps/car-play-connect/', '/apps/', '/platforms/', '/vi/platforms/', '/about.html', '/services.html', '/solutions.html', '/contact.html', '/privacy.html', '/terms.html', '/cartv-support.html', '/cartv-privacy.html', '/cartv-review.html', '/cartv-faq.html', '/cartv-faq.tr.html', '/cartv-faq.pt-BR.html', '/cartv-faq.es.html', '/cartv-faq.de.html', '/cartv-faq.ar.html', '/cartv-carplay-video.html', '/cartv-carplay-video.tr.html', '/cartv-carplay-video.pt-BR.html', '/cartv-carplay-video.es.html', '/cartv-carplay-video.de.html', '/cartv-carplay-video.ar.html', '/cartv-guide.html', '/cartv-guide.es.html', '/cartv-guide.pt-BR.html', '/cartv-guide.de.html', '/cartv-guide.fr.html', '/cartv-guide.it.html', '/cartv-guide.tr.html', '/cartv-guide.ar.html', '/cartv-guide.zh-Hans.html', '/cartv-guide.ja.html', '/cartv-guide.ko.html', '/cartv-guide.vi.html'];
+export const STATIC_PAGES = ['/', '/vi/', '/vi/apps/', '/vi/apps/lich-van-nien/', '/vi/apps/car-play-connect/', '/apps/', '/platforms/', '/vi/platforms/', '/about.html', '/services.html', '/solutions.html', '/contact.html', '/privacy.html', '/terms.html', '/cartv-support.html', '/cartv-privacy.html', '/cartv-review.html', '/cartv-faq.html', '/cartv-faq.tr.html', '/cartv-faq.pt-BR.html', '/cartv-faq.es.html', '/cartv-faq.de.html', '/cartv-faq.ar.html', '/cartv-carplay-video.html', '/cartv-carplay-video.tr.html', '/cartv-carplay-video.pt-BR.html', '/cartv-carplay-video.es.html', '/cartv-carplay-video.de.html', '/cartv-carplay-video.ar.html', '/cartv-guide.html', '/cartv-guide.es.html', '/cartv-guide.pt-BR.html', '/cartv-guide.de.html', '/cartv-guide.fr.html', '/cartv-guide.it.html', '/cartv-guide.tr.html', '/cartv-guide.ar.html', '/cartv-guide.zh-Hans.html', '/cartv-guide.ja.html', '/cartv-guide.ko.html', '/cartv-guide.vi.html'];
 
 export async function GET() {
   const entries = await getCollection('apps');
   const posts = await livePosts();
+  // lastmod on posts and their hubs, so Google can tell the new English pages apart from the ~9,000 Lịch âm URLs.
+  const day = (d: Date) => d.toISOString().slice(0, 10);
+  const lastmod = new Map<string, string>(posts.map((p) => [postUrl(p), day(p.data.updated ?? p.data.published)]));
+  if (posts.length) ['/', '/guides/', '/blog/'].forEach((u) => lastmod.set(u, day(posts[0].data.published)));
   const paths = [...STATIC_PAGES, '/guides/', '/blog/', ...posts.map(postUrl), ...GROUP_SLUGS.map((g) => `/apps/${g}/`), ...entries.filter((e) => !e.data.page).map((e) => `/apps/${e.id}/`), ...SURFACES.map((s) => `/platforms/${s.slug}/`), ...lichPaths(), ...culturePaths()];
-  const urls = paths.map((p) => `  <url><loc>${site}${p}</loc></url>`).join('\n');
+  const urls = paths.map((p) => `  <url><loc>${site}${p}</loc>${lastmod.has(p) ? `<lastmod>${lastmod.get(p)}</lastmod>` : ''}</url>`).join('\n');
   return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`, {
     headers: { 'Content-Type': 'application/xml' },
   });

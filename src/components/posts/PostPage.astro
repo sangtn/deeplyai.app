@@ -18,7 +18,12 @@ const entry = d.app ? (await getCollection('apps')).find((e) => e.id === d.app) 
 const app = entry ? byId.get(entry.data.id) : undefined;
 const appPath = entry ? (entry.data.page ?? `/apps/${entry.id}/`) : undefined;
 const group = app ? GROUPS[app.group] : undefined;
-const more = (await livePosts()).filter((p) => p.id !== post.id && (d.app ? p.data.app === d.app : p.data.kind === d.kind)).slice(0, 3);
+// Same-app posts first, then the newest other posts, so every post links to at least 3 others
+// (new posts for apps with only one article are otherwise linked only from the hubs).
+const others = (await livePosts()).filter((p) => p.id !== post.id);
+const sameApp = others.filter((p) => (d.app ? p.data.app === d.app : p.data.kind === d.kind)).slice(0, 3);
+const more = [...sameApp, ...others.filter((p) => !sameApp.includes(p))].slice(0, 3);
+const moreIsSameApp = more.length > 0 && more.every((p) => sameApp.includes(p));
 const updated = d.updated ?? d.published;
 
 const crumbs: [string, string][] = app && entry && group
@@ -123,7 +128,7 @@ const jsonLd = [
       )}
       {more.length > 0 && (
         <Fragment>
-          <h2 class="post-more-title">{entry ? `More about ${entry.data.name}` : `More ${section.name.toLowerCase()}`}</h2>
+          <h2 class="post-more-title">{entry && moreIsSameApp ? `More about ${entry.data.name}` : 'More guides from DeeplyAi'}</h2>
           <ul class="post-more">{more.map((p) => <li><PostCard post={p} /></li>)}</ul>
         </Fragment>
       )}

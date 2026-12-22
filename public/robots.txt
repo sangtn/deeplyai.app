@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 
 Sitemap: https://deeplyai.app/sitemap.xml
+Sitemap: https://deeplyai.app/sitemap-en.xml
 Sitemap: https://deeplyai.app/roamo/sitemap.xml
 Sitemap: https://deeplyai.app/girlmaps/sitemap.xml
