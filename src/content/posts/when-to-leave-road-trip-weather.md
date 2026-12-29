@@ -1,6 +1,6 @@
 ---
 title: "Leave Now or Later? How to Time a Road Trip Around Weather"
-seoTitle: "When to Leave for a Road Trip in Bad Weather: A Simple Method | DeeplyAi"
+seoTitle: "Best Time to Leave for a Road Trip in Bad Weather | DeeplyAi"
 description: "Leaving 2 hours later can mean driving behind a storm instead of into it. A simple way to compare departure times, with what to watch for ice, wind and rain."
 kind: guide
 app: drive-weather

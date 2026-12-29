@@ -1,6 +1,6 @@
 ---
 title: "How to Play an M3U Playlist on iPhone, a TV and CarPlay"
-seoTitle: "Play an M3U Playlist on iPhone, TV and CarPlay: Step by Step | DeeplyAi"
+seoTitle: "Play an M3U Playlist on iPhone, TV and CarPlay | DeeplyAi"
 description: "Add an M3U or Xtream playlist on iPhone, get the TV guide working, cast it to a TV and play it on a parked car's CarPlay screen. Step by step."
 kind: guide
 app: car-tv
@@ -61,3 +61,5 @@ Mobile data runs out fast on video. Before a trip, download films or put your ow
 | No guide | Add the provider's XMLTV link, or use Fix guide on the channel |
 | TV not listed for casting | Same Wi-Fi, TV awake, Local Network allowed |
 | App not on the car screen | Your car doesn't offer video in CarPlay, or iOS is older than 26.4 |
+
+Video on the car screen only plays while you're parked, and only in cars that support it. Here's [what works when you watch videos on CarPlay while parked](/apps/car-tv/guides/watch-video-carplay-parked/).

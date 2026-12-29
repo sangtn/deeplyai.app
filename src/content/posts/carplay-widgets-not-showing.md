@@ -56,6 +56,8 @@ You can add almost any iPhone widget, but some don't show up or don't do much on
 
 *Designing a widget with a live CarPlay preview.*
 
+If you have never set widgets up on the car screen, start with [how to add widgets to CarPlay, step by step](/apps/carwidget/guides/add-widgets-to-carplay/).
+
 ## 6. Reconnect, and test with widgets off
 
 Unplug the phone or turn the car off and on again. If CarPlay itself started acting up after an iOS update, some owners found that turning widgets off for a drive helped. Turn them back on once a later update arrives.

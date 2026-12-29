@@ -1,6 +1,6 @@
 ---
 title: "iPhone Weather Widget Shows the Wrong Location? 6 Fixes"
-seoTitle: "iPhone Weather Widget Wrong Location or Blank? 6 Fixes | DeeplyAi"
+seoTitle: "iPhone Weather Widget Not Showing Current Location? 6 Fixes | DeeplyAi"
 description: "Weather widget stuck on Cupertino, an old city, or dashes? Six fixes for iPhone Home Screen and Lock Screen weather widgets."
 kind: guide
 app: weather-widgets

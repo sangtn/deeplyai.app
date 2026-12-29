@@ -56,3 +56,5 @@ Rural loading docks and industrial parks often have weak coverage. An app that r
 I build Truck GPS at DeeplyAI. When it routes you around a bridge, it shows which bridge, the clearance and the source of that number, so you can judge it yourself. It labels a **Verified Truck-Safe Route** differently from a route that uses live traffic, and when it can't verify a region it says so instead of quietly falling back to a car route.
 
 It still can't see a sign that went up this morning. That one is on you.
+
+Comparing apps before you pay? Here's [what free truck GPS for iPhone actually covers](/apps/truck-gps/guides/free-truck-gps-iphone/).

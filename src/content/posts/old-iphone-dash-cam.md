@@ -41,4 +41,4 @@ Check the app's minimum iOS on its App Store page, then check your phone in **Se
 | Screen, map and speed | Built in | Depends on the model |
 | Road and cabin cameras | Yes, with the right app | Usually extra cost |
 
-If you drive in extreme heat, or need recording while parked for hours, a dedicated dash cam is the better buy.
+If you drive in extreme heat, or need recording while parked for hours, a dedicated dash cam is the better buy. For the full side-by-side, read [iPhone vs a real dash cam](/apps/roadcam/guides/iphone-vs-dash-cam/), and if you stay with the phone, these [heat, storage and mount tips](/apps/roadcam/guides/iphone-dash-cam-overheating/) keep it recording on hot days.

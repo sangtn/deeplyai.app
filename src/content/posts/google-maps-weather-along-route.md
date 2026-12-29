@@ -1,6 +1,6 @@
 ---
 title: "Does Google Maps Show Weather Along Your Route?"
-seoTitle: "Does Google Maps Show Weather Along Your Route? What It Shows | DeeplyAi"
+seoTitle: "Does Google Maps Show Weather Along Your Route? | DeeplyAi"
 description: "Google Maps shows the current weather where you're looking and lets drivers report weather problems, but not a forecast for each point when you get there."
 kind: guide
 app: drive-weather
@@ -50,6 +50,8 @@ It takes ten minutes, and it catches the big things: a band of snow over a mount
 ![Drive Weather on iPhone: a route from Seattle to Bend with the weather at each town for the time you'll pass it](/assets/apps/drive-weather/route-720.jpg)
 
 *The same check done for you: each town on the route with the time you'll pass it and the weather then.*
+
+Looking for the old weather overlay on the map itself? That's a separate question, covered in [does Google Maps have a weather layer](/apps/drive-weather/guides/google-maps-weather-layer/).
 
 ## When to use a route-weather app
 

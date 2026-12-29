@@ -61,4 +61,6 @@ If you don't want to buy hardware yet, put your iPhone in a sturdy mount and use
 | Want CarPlay today without tools | A portable screen |
 | Just want a safer phone setup for now | A dashboard app |
 
+Driving a classic and want to keep the original radio in the dash? See [CarPlay in a classic car without removing the radio](/apps/car-play-connect/guides/carplay-classic-car-keep-radio/).
+
 Not sure what your car supports? Car Connect has a [compatibility checklist](/apps/car-play-connect/#compatibility) that walks through it. If you were shown an adapter that claims to work anywhere, read [why no adapter adds CarPlay to any stereo](/apps/car-play-connect/guides/carplay-adapter-any-stereo/) first. And if there's a retired iPhone in a drawer, it can also [work as a dash cam](/apps/roadcam/guides/old-iphone-dash-cam/).
